@@ -2,7 +2,7 @@
 
 A personal website in Kazakh, Russian and English, built for **Software Engineering — TSIS #01** (KBTU) through a documented AI-assisted ("vibe-coding") workflow.
 
-- **Live site:** _add the HTTPS InfinityFree URL after deployment_
+- **Live site:** https://altyngul.freedev.app
 - **Author:** Altyngul Baisultanova, SITE, Information Systems, 3rd year
 - **AI assistant:** Claude (Anthropic), in the Claude app — see `docs/ai-log.md`
 
