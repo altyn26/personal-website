@@ -64,7 +64,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 | D-02 | Screenshot review | Long Kazakh heading "қызығушылықтар" clipped (gradient text) | Removed `max-width: 14ch` from page headings | `4946568` |
 | D-03 | My native-speaker review | Unnatural Kazakh phrases (greeting, buttons, hometown, motto label) | Rewritten | `3d1aa1d` |
 | D-04 | My review of my notes | Wrong author for "Большая четвёрка" in my own notes | Agatha Christie | `3d1aa1d` |
-| D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | fix commit |
+| D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | `488fcbd` |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 
 ## 4. Security and reliability checklist
