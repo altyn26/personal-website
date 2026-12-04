@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Altyngul Baisultanova — Personal website</title>
+  <meta name="description" content="Personal website of Altyngul Baisultanova, a third-year Information Systems student at KBTU.">
+  <meta name="author" content="Altyngul Baisultanova">
+  <meta name="theme-color" content="#fff8f3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/nunito-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/i18n/kk.js" defer></script>
+  <script src="assets/js/i18n/ru.js" defer></script>
+  <script src="assets/js/i18n/en.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span data-i18n="ui.brand">Altyngul</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:ui.menuOpen">
+        <span class="burger" aria-hidden="true"><span></span></span><span data-i18n="ui.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:ui.navLabel">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="life.html" data-i18n="nav.life">Life</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects &amp; plans</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:ui.lang">
+        <button type="button" data-set-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+      <div class="container hero-grid">
+        <div>
+          <h1><span data-i18n="home.hello">Hi, I&#x27;m Altyngul</span> <span class="wave" aria-hidden="true">👋</span></h1>
+          <p class="role" data-i18n="home.role">Information Systems student at KBTU</p>
+          <p class="lead" data-i18n="home.lead">I&#x27;m a third-year student at the School of Information Technology and Engineering. I love books, mountains and music, and I&#x27;m learning how technology and business processes work together.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="education.html"><span data-i18n="home.cta1">My education</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="contact.html"><span data-i18n="home.cta2">Say hello</span><span aria-hidden="true">💌</span></a>
+          </div>
+          <ul class="chips">
+            <li class="chip"><span aria-hidden="true">🏛️</span><span data-i18n="home.fact1">KBTU · SITE</span></li>
+            <li class="chip"><span aria-hidden="true">📚</span><span data-i18n="home.fact2">3rd year</span></li>
+            <li class="chip"><span aria-hidden="true">📍</span><span data-i18n="home.fact3">From Uil, Aktobe Region</span></li>
+          </ul>
+        </div>
+        <div class="photo-frame">
+          <img src="assets/img/hero.webp" width="851" height="1100" alt="Altyngul sitting on a bench in front of a university building, smiling" data-i18n-attr="alt:photo.hero" fetchpriority="high">
+          <span class="sticker s1" aria-hidden="true">📖 <span data-i18n="hobby.reading.t">Reading</span></span>
+          <span class="sticker s2" aria-hidden="true">🏔️ <span data-i18n="hobby.mountains.t">Mountains &amp; nature</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="explore-title" data-i18n="home.explore">Explore</h2>
+        </div>
+        <div class="grid grid-4">
+          <a class="card link-card reveal tint-1" href="education.html">
+            <span class="icon" aria-hidden="true">🎓</span>
+            <span class="go" aria-hidden="true">→</span>
+            <h3 data-i18n="home.card.edu.t">Education</h3>
+            <p data-i18n="home.card.edu.d">KBTU, my major and the courses I&#x27;ve completed.</p>
+          </a>
+          <a class="card link-card reveal tint-2" href="life.html">
+            <span class="icon" aria-hidden="true">🏔️</span>
+            <span class="go" aria-hidden="true">→</span>
+            <h3 data-i18n="home.card.life.t">Life &amp; interests</h3>
+            <p data-i18n="home.card.life.d">Books, music, mountains and Student Senate events.</p>
+          </a>
+          <a class="card link-card reveal tint-3" href="projects.html">
+            <span class="icon" aria-hidden="true">🚀</span>
+            <span class="go" aria-hidden="true">→</span>
+            <h3 data-i18n="home.card.proj.t">Projects &amp; plans</h3>
+            <p data-i18n="home.card.proj.d">The skills I&#x27;m building and where I&#x27;m heading next.</p>
+          </a>
+          <a class="card link-card reveal tint-4" href="contact.html">
+            <span class="icon" aria-hidden="true">💌</span>
+            <span class="go" aria-hidden="true">→</span>
+            <h3 data-i18n="home.card.contact.t">Contact</h3>
+            <p data-i18n="home.card.contact.d">The easiest ways to reach me.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <figure class="quote-band reveal">
+          <blockquote><p data-i18n="home.quote">Every book leaves a little piece of itself with me.</p></blockquote>
+          <figcaption data-i18n="home.quoteBy">— my motto</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p data-i18n="footer.copy">© 2026 Altyngul Baisultanova. The photos are personal — please don&#x27;t reuse them.</p>
+        <p data-i18n="footer.made">Built with AI assistance as a KBTU Software Engineering project (TSIS #01).</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        <li><a href="https://t.me/baisultanovaaa" rel="noopener noreferrer" target="_blank">Telegram</a></li>
+        <li><a href="#main" data-i18n="ui.top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

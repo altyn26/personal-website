@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Altyngul Baisultanova</title>
+  <meta name="description" content="How to contact Altyngul Baisultanova, and the privacy statement of this website.">
+  <meta name="author" content="Altyngul Baisultanova">
+  <meta name="theme-color" content="#fff8f3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/nunito-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/i18n/kk.js" defer></script>
+  <script src="assets/js/i18n/ru.js" defer></script>
+  <script src="assets/js/i18n/en.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span data-i18n="ui.brand">Altyngul</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:ui.menuOpen">
+        <span class="burger" aria-hidden="true"><span></span></span><span data-i18n="ui.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:ui.navLabel">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="life.html" data-i18n="nav.life">Life</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects &amp; plans</a></li>
+          <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:ui.lang">
+        <button type="button" data-set-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+      <div class="container">
+        <h1 class="gradient-text" data-i18n="contact.title">Contact</h1>
+        <p data-i18n="contact.lead">Have a question or an idea? Write to me — I&#x27;ll be happy to answer.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1.5rem">
+      <div class="container contact-grid">
+        <div>
+          <h2 data-i18n="contact.ways">Where to find me</h2>
+          <ul class="contact-list">
+            <li class="reveal"><a href="mailto:a_baisultanova@kbtu.kz"><span class="ci" aria-hidden="true">✉️</span><span><small data-i18n="contact.email">University email</small><strong>a_baisultanova@kbtu.kz</strong></span></a></li>
+            <li class="reveal"><a href="https://t.me/baisultanovaaa" rel="noopener noreferrer" target="_blank"><span class="ci" aria-hidden="true">💬</span><span><small data-i18n="contact.tg">Telegram</small><strong>@baisultanovaaa</strong></span></a></li>
+            <li class="reveal"><a href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank"><span class="ci" aria-hidden="true">🐙</span><span><small data-i18n="contact.gh">GitHub</small><strong>github.com/altyn26</strong></span></a></li>
+          </ul>
+          <section class="card privacy reveal" aria-labelledby="privacy-title">
+            <h2 id="privacy-title" class="h3" data-i18n="privacy.title">Privacy statement</h2>
+            <ul>
+              <li data-i18n="privacy.1">This site shows only the information I chose to make public: my name, my studies, my interests and my university contacts.</li>
+              <li data-i18n="privacy.2">No phone numbers, addresses, grades or documents are published here.</li>
+              <li data-i18n="privacy.3">There are no cookies, analytics or trackers. Your language choice is saved only in your own browser.</li>
+              <li data-i18n="privacy.4">The contact form sends nothing to a server; nothing you type is stored.</li>
+              <li data-i18n="privacy.5">The photos are personal. Please don&#x27;t copy or reuse them.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card reveal" aria-labelledby="form-title">
+          <h2 id="form-title" data-i18n="form.title">Write a message</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="name" data-i18n="form.name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+              <p id="name-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="form-row">
+              <label for="email" data-i18n="form.email">Your email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-error">
+              <p id="email-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="form-row">
+              <label for="message" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" maxlength="2000" required aria-describedby="message-error"></textarea>
+              <p id="message-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <button class="btn btn-primary" type="submit"><span data-i18n="form.submit">Open in my email app</span><span class="arrow" aria-hidden="true">→</span></button>
+            <p class="form-hint" data-i18n="form.hint">The form doesn&#x27;t send or store anything: it prepares an email in your own mail app.</p>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p data-i18n="footer.copy">© 2026 Altyngul Baisultanova. The photos are personal — please don&#x27;t reuse them.</p>
+        <p data-i18n="footer.made">Built with AI assistance as a KBTU Software Engineering project (TSIS #01).</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+        <li><a href="https://t.me/baisultanovaaa" rel="noopener noreferrer" target="_blank">Telegram</a></li>
+        <li><a href="#main" data-i18n="ui.top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
