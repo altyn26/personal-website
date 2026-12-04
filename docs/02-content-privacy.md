@@ -37,8 +37,12 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 | `assets/img/hoodie.webp` | Me in a grey hoodie | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/peace.webp` | Selfie on a winter evening | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/night.webp` | Evening selfie by a river | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
+| `assets/img/proj-chapter.webp` | Screenshot of my Chapter Club Flutter app | My own coursework (repo `flutter-2026-altyngul`) | Altyngul Baisultanova | Mine | No (book titles in the app are sample data) |
+| `assets/img/proj-campus.webp` | Screenshot of my Smart Campus web app | My own coursework (repo `smart-campus`) | Altyngul Baisultanova | Mine; the campus data in it is fictional | No |
 | Fonts Nunito, Lora (`assets/fonts/`) | Typefaces | Google Fonts via the @fontsource npm packages | Their authors | SIL Open Font License 1.1 (licence files included) | — |
 | Icons (emoji) | Hobby icons | Unicode emoji rendered by the visitor's system font | — | No files are shipped | — |
+
+Excluded project: `expense-tracker-cli` on my GitHub is a fork of another developer's repository, so it is not presented as my project.
 
 Excluded photo: one selfie with a recognisable person in the background was not used, because I don't have that person's permission. One duplicate photo was also removed. Photo metadata (EXIF, including any GPS location) was removed when the images were converted to WebP.
 

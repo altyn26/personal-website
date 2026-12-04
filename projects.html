@@ -64,12 +64,44 @@
           </div>
           <a class="btn btn-primary" href="https://github.com/altyn26/personal-website" rel="noopener noreferrer" target="_blank"><span data-i18n="proj.site.link">Source code on GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
         </article>
-        <a class="card link-card reveal tint-3" href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank">
-          <span class="go" aria-hidden="true">↗</span>
-          <h3 data-i18n="proj.gh.t">GitHub</h3>
-          <p data-i18n="proj.gh.d">My public repositories.</p>
-          <p><strong data-i18n="proj.gh.link">My GitHub profile</strong> — github.com/altyn26</p>
-        </a>
+        <div class="grid grid-2">
+          <article class="card proj-card reveal">
+            <div class="proj-shot"><img src="assets/img/proj-chapter.webp" width="461" height="640" alt="Screenshot of the Chapter Club app: a list of books with search and genre filters" data-i18n-attr="alt:proj.cc.img" loading="lazy" decoding="async"></div>
+            <div class="proj-body">
+              <span class="eyebrow" data-i18n="proj.cc.label">Mobile app</span>
+              <h3 data-i18n="proj.cc.t">Chapter Club</h3>
+              <p data-i18n="proj.cc.d">A reading club app: a list of books with meeting dates, genres and a limited number of copies. You can borrow and return books, add, edit and delete them, search and filter by genre and mark favourites. It has light and dark themes and a grid layout for tablets.</p>
+              <p class="tags" data-i18n="proj.cc.tags">Flutter · Dart · Forms · Responsive layout</p>
+              <a class="text-link" href="https://github.com/altyn26/flutter-2026-altyngul/tree/main/chapter_club" rel="noopener noreferrer" target="_blank"><span data-i18n="proj.code">View code</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="card proj-card reveal">
+            <div class="proj-shot"><img src="assets/img/proj-campus.webp" width="375" height="520" alt="Screenshot of the Smart Campus room checker on a phone screen" data-i18n-attr="alt:proj.sc.img" loading="lazy" decoding="async"></div>
+            <div class="proj-body">
+              <span class="eyebrow" data-i18n="proj.sc.label">Web app</span>
+              <h3 data-i18n="proj.sc.t">Smart Campus room checker</h3>
+              <p data-i18n="proj.sc.d">A web tool that checks whether a room in a fictional campus catalog is free at the requested time. It filters rooms by capacity and equipment and shows a clear message when a request breaks a rule. Python standard library only, covered by 58 automated tests.</p>
+              <p class="tags" data-i18n="proj.sc.tags">Python · unittest · HTML</p>
+              <a class="text-link" href="https://github.com/altyn26/smart-campus" rel="noopener noreferrer" target="_blank"><span data-i18n="proj.code">View code</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="grid grid-2">
+          <a class="card link-card reveal tint-4" href="https://github.com/altyn26/flutter-2026-altyngul" rel="noopener noreferrer" target="_blank">
+            <span class="icon" aria-hidden="true">📱</span>
+            <span class="go" aria-hidden="true">↗</span>
+            <span class="eyebrow" data-i18n="proj.fl.label">Coursework</span>
+            <h3 data-i18n="proj.fl.t">Flutter practice</h3>
+            <p data-i18n="proj.fl.d">My weekly Flutter practice: forms with validation, asynchronous code with FutureBuilder and streams, working with a REST API, and layouts that adapt without overflowing.</p>
+          </a>
+          <a class="card link-card reveal tint-3" href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank">
+            <span class="icon" aria-hidden="true">🐙</span>
+            <span class="go" aria-hidden="true">↗</span>
+            <h3 data-i18n="proj.gh.t">GitHub</h3>
+            <p data-i18n="proj.gh.d">My public repositories.</p>
+            <p><strong data-i18n="proj.gh.link">My GitHub profile</strong> — github.com/altyn26</p>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -79,6 +111,8 @@
           <h2 id="skills-title" data-i18n="skills.title">Skills from my courses</h2>
         </div>
         <ul class="skills">
+            <li class="reveal" data-i18n="skill.flutter">Flutter &amp; Dart</li>
+            <li class="reveal" data-i18n="skill.python">Python &amp; unit testing</li>
             <li class="reveal" data-i18n="skill.sql">SQL &amp; relational database design</li>
             <li class="reveal" data-i18n="skill.model">Data modelling</li>
             <li class="reveal" data-i18n="skill.ea">Enterprise architecture &amp; business processes</li>

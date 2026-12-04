@@ -450,3 +450,20 @@ p { margin: 0 0 1em; }
   .site-header, .blobs, .lightbox, .site-footer { display: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Project cards with screenshots (added in iteration 1, after the GitHub review) */
+.proj-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.proj-shot {
+  background: linear-gradient(135deg, #ffe1ee, #ebe7ff); padding: 1.6rem 1.6rem 0;
+  display: flex; justify-content: center; height: 260px; overflow: hidden;
+}
+.proj-shot img {
+  width: auto; max-width: 78%; height: auto; align-self: flex-start; border-radius: 16px 16px 0 0;
+  box-shadow: 0 18px 40px -16px rgba(60, 10, 40, .45); transition: transform .6s var(--ease);
+}
+.proj-card:hover .proj-shot img { transform: translateY(-8px); }
+.proj-body { padding: 1.5rem 1.6rem 1.7rem; }
+.proj-card .tags { color: var(--primary); font-weight: 700; font-size: .92rem; margin: .8rem 0; }
+.text-link { font-weight: 800; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+.link-card .eyebrow { display: block; }
