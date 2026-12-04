@@ -14,9 +14,8 @@
     if (!toggle || !nav) return;
 
     function setOpen(open) {
+      /* The visible text "Menu" is the accessible name; aria-expanded tells the state (CR-04). */
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("data-i18n-attr", "aria-label:" + (open ? "ui.menuClose" : "ui.menuOpen"));
-      toggle.setAttribute("aria-label", window.I18n.t(open ? "ui.menuClose" : "ui.menuOpen"));
       document.body.classList.toggle("menu-open", open);
     }
     toggle.addEventListener("click", function () {

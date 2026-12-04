@@ -21,6 +21,7 @@
   --sky: #bfe3ff;
   --line: #f0dfe6;
   --grad: linear-gradient(120deg, #ff8a65 0%, #ff5c9a 45%, #8f7bff 100%);
+  --grad-text: linear-gradient(120deg, #c2410c 0%, #c2255c 45%, #6741d9 100%); /* ≥ 4.9:1 on --bg (CR-03) */
   --radius: 22px;
   --radius-sm: 14px;
   --shadow: 0 10px 30px -12px rgba(120, 40, 90, .25);
@@ -43,8 +44,8 @@ body {
   background: var(--bg);
   overflow-x: hidden;
 }
-/* Hide the English fallback until translations are applied (max 1.2 s, so text never stays hidden). */
-.js body { opacity: 0; animation: show-body 0s 1.2s forwards; }
+/* Hide the English fallback until translations are applied (max 0.5 s, so text never stays hidden). CR-07 */
+.js body { opacity: 0; animation: show-body 0s .5s forwards; }
 .js.i18n-ready body { opacity: 1; animation: none; transition: opacity .25s ease; }
 @keyframes show-body { to { opacity: 1; } }
 
@@ -71,6 +72,8 @@ p { margin: 0 0 1em; }
 }
 
 /* 3. Layout */
+.pt-0 { padding-top: 0; }
+.pt-sm { padding-top: 1.5rem; }
 .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
 .section { padding: clamp(3rem, 7vw, 5.5rem) 0; position: relative; }
 .section-head { max-width: 680px; margin-bottom: 2.2rem; }
@@ -193,7 +196,7 @@ p { margin: 0 0 1em; }
 .page-hero h1 { max-width: 100%; padding-right: .15em; }
 .page-hero p { font-size: 1.2rem; color: var(--ink-soft); max-width: 46ch; }
 .gradient-text {
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
   background-size: 200% auto; animation: shine 6s linear infinite;
 }
 
@@ -375,7 +378,7 @@ p { margin: 0 0 1em; }
 .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px #ffe1ee; }
 .form-row [aria-invalid="true"] { border-color: #b3261e; background: #fff5f5; }
 .field-error { color: #b3261e; font-weight: 700; font-size: .92rem; margin: .35rem 0 0; min-height: 0; }
-.field-error:empty { display: none; }
+.field-error:empty { margin: 0; } /* stays rendered so screen readers announce new errors (CR-05) */
 .form-hint { color: var(--ink-soft); font-size: .92rem; margin-top: .9rem; }
 .form-status { margin-top: 1rem; padding: 0; border-radius: 12px; font-weight: 700; }
 .form-status:empty { display: none; }
@@ -386,15 +389,15 @@ p { margin: 0 0 1em; }
 .not-found { text-align: center; padding: clamp(4rem, 12vw, 8rem) 0; }
 .not-found .big {
   font-family: var(--font-head); font-style: italic; font-size: clamp(6rem, 22vw, 12rem); line-height: 1;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: float 6s ease-in-out infinite;
 }
 .not-found p { color: var(--ink-soft); font-size: 1.15rem; }
 
 /* 7. Animations */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--delay, 0ms); }
-.reveal.visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+/* Only hide reveal blocks when JavaScript runs (CR-01) */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--delay, 0ms); }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.06); } 66% { transform: translate(-20px, 15px) scale(.96); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -410,7 +413,7 @@ p { margin: 0 0 1em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
   .js body { opacity: 1; }
 }
 
@@ -421,11 +424,13 @@ p { margin: 0 0 1em; }
 }
 @media (max-width: 899px) {
   .header-inner { flex-wrap: wrap; padding: .6rem 0; }
-  .menu-toggle { display: inline-flex; order: 2; }
+  .js .menu-toggle { display: inline-flex; order: 2; }
   .lang-switch { order: 3; width: 100%; justify-content: center; margin-bottom: .2rem; }
   .lang-switch button { flex: 1; }
-  .site-nav { order: 4; width: 100%; margin: 0; display: none; }
-  .menu-open .site-nav { display: block; animation: zoom-in .25s var(--ease); }
+  .site-nav { order: 4; width: 100%; margin: 0; }
+  /* Collapse the menu only when JavaScript can open it (CR-02) */
+  .js .site-nav { display: none; }
+  .js .menu-open .site-nav { display: block; animation: zoom-in .25s var(--ease); }
   .site-nav ul { flex-direction: column; padding: .4rem 0 1rem; }
   .site-nav a { padding: .8rem 1rem; font-size: 1.05rem; }
   .hero-grid, .edu-split, .contact-grid { grid-template-columns: 1fr; }
@@ -448,7 +453,7 @@ p { margin: 0 0 1em; }
 }
 @media print {
   .site-header, .blobs, .lightbox, .site-footer { display: none; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 /* Project cards with screenshots (added in iteration 1, after the GitHub review) */

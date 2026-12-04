@@ -1,6 +1,6 @@
 /*
  * i18n.js — client-side translation engine.
- * Language priority: ?lang= URL parameter > saved choice > browser language > Kazakh.
+ * Language priority: ?lang= URL parameter > saved choice > browser language (kk/ru, otherwise en) > Kazakh.
  * Markup contract:
  *   data-i18n="key"                 → element.textContent
  *   data-i18n-attr="alt:key;title:key2" → element attributes
@@ -27,12 +27,13 @@
     if (LANGS.indexOf(fromUrl) !== -1) return fromUrl;
     var saved = readStorage();
     if (LANGS.indexOf(saved) !== -1) return saved;
-    var nav = (navigator.languages || [navigator.language || ""]);
+    var nav = (navigator.languages || [navigator.language || ""]).filter(Boolean);
     for (var i = 0; i < nav.length; i++) {
       var short = String(nav[i]).slice(0, 2).toLowerCase();
       if (short === "kk" || short === "ru") return short;
     }
-    return "kk";
+    /* Other browser languages get English (CR-09); Kazakh only when the browser reports nothing. */
+    return nav.length ? "en" : "kk";
   }
 
   /* Translate a key; replace {placeholders} from vars. Falls back to English. */
