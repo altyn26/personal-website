@@ -1,0 +1,47 @@
+from playwright.sync_api import sync_playwright
+B="http://localhost:8000/"
+res=[]
+def ok(name,cond): res.append(("PASS" if cond else "FAIL",name))
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+    ctx=b.new_context(viewport={"width":1366,"height":850}, locale="en-US")
+    pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.goto(B+"index.html"); pg.wait_for_timeout(300)
+    ok("default language kk when browser is en", pg.evaluate("document.documentElement.lang")=="kk")
+    pg.click("[data-set-lang=ru]"); pg.wait_for_timeout(100)
+    ok("switch to ru changes lang+title", pg.evaluate("document.documentElement.lang")=="ru" and "личный" in pg.title())
+    ok("aria-pressed on РУС", pg.get_attribute("[data-set-lang=ru]","aria-pressed")=="true")
+    pg.click("a[href='education.html'] >> nth=0"); pg.wait_for_load_state()
+    ok("language persists to next page", pg.evaluate("document.documentElement.lang")=="ru")
+    pg.goto(B+"education.html?lang=en"); ok("?lang=en overrides", pg.evaluate("document.documentElement.lang")=="en")
+    # skip link
+    pg.goto(B+"contact.html"); pg.keyboard.press("Tab")
+    ok("first Tab focuses skip link", pg.evaluate("document.activeElement.className")=="skip-link")
+    # form
+    pg.click("#contact-form button[type=submit]")
+    ok("empty form shows 3 errors", pg.evaluate("[...document.querySelectorAll('.field-error')].filter(e=>e.textContent).length")==3)
+    ok("focus moves to first invalid", pg.evaluate("document.activeElement.id")=="name")
+    pg.fill("#email","bad@"); pg.click("[data-set-lang=kk]")
+    ok("errors re-translate on language change", "Атыңызды" in pg.inner_text("#name-error"))
+    pg.fill("#name","Aru"); pg.fill("#email","aru@example.com"); pg.fill("#message","Hello, nice website <b>x</b>")
+    urls=[]; pg.on("request",lambda r:urls.append(r.url))
+    pg.evaluate("window.__href=null; const d=Object.getOwnPropertyDescriptor(Location.prototype,'href');")
+    pg.route("**/*", lambda r: r.continue_())
+    pg.click("#contact-form button[type=submit]"); pg.wait_for_timeout(300)
+    ok("valid form shows ok status", "form-status ok" in pg.get_attribute("#form-status","class"))
+    ok("no network request to server on submit", not any("contact" in u and "POST" in u for u in urls))
+    # lightbox
+    pg.goto(B+"life.html"); pg.focus(".gallery a >> nth=0"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
+    ok("Enter opens lightbox", pg.evaluate("!document.getElementById('lightbox').hidden"))
+    pg.keyboard.press("ArrowRight"); ok("ArrowRight next photo", "cafe" in pg.get_attribute(".lightbox-img","src"))
+    pg.keyboard.press("Escape"); ok("Esc closes + focus returns", pg.evaluate("document.getElementById('lightbox').hidden && document.activeElement.matches('.gallery a')"))
+    # mobile menu
+    m=b.new_page(viewport={"width":360,"height":700}); m.goto(B+"index.html")
+    ok("menu hidden on mobile", not m.is_visible("#site-nav"))
+    m.click(".menu-toggle"); ok("menu opens", m.is_visible("#site-nav") and m.get_attribute(".menu-toggle","aria-expanded")=="true")
+    m.keyboard.press("Escape"); ok("Esc closes menu", not m.is_visible("#site-nav"))
+    r=m.goto(B+"no-such-page.html"); ok("missing page returns 404 (local server)", r.status==404)
+    ok("no JS errors", not errs)
+    b.close()
+for r in res: print(*r)
+print(sum(r[0]=="PASS" for r in res),"/",len(res))
