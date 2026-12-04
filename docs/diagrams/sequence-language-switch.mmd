@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser (page)
+    participant I as i18n.js
+    participant D as Dictionaries (kk/ru/en.js)
+    participant S as localStorage
+
+    V->>B: Open contact.html
+    B->>I: DOMContentLoaded → init()
+    I->>I: read ?lang= from URL
+    alt no URL parameter
+        I->>S: getItem("site-lang")
+        S-->>I: "ru" or null
+    end
+    I->>D: dictionary for chosen language
+    D-->>I: { key: text }
+    I->>B: replace [data-i18n] texts and attributes,<br/>set html lang, title, meta description
+    V->>B: Click "ҚАЗ"
+    B->>I: setLanguage("kk")
+    I->>S: setItem("site-lang", "kk")
+    I->>B: re-render all texts, aria-pressed on ҚАЗ
+    I-->>B: dispatch "langchange" event
+    B->>B: contact.js re-translates visible error messages

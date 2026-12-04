@@ -1,0 +1,50 @@
+classDiagram
+    direction LR
+    class HTMLPage {
+        +header / nav
+        +main#main
+        +footer
+        +data-i18n attributes
+    }
+    class I18n {
+        +languages = [kk, ru, en]
+        +current : string
+        +init()
+        +setLanguage(code)
+        +t(key) string
+        -detect() string
+        -apply()
+    }
+    class Dictionaries {
+        +kk : Map~key, text~
+        +ru : Map~key, text~
+        +en : Map~key, text~
+    }
+    class UI {
+        +initMenu()
+        +initReveal()
+        +initLightbox()
+    }
+    class ContactForm {
+        +validate() bool
+        +showErrors()
+        +openMailClient()
+    }
+    class Storage {
+        <<browser localStorage>>
+        site-lang
+    }
+    class StyleSheet {
+        <<style.css + fonts.css>>
+        design tokens
+        responsive layout
+        reduced-motion rules
+    }
+    HTMLPage --> I18n : loads
+    HTMLPage --> UI : loads
+    HTMLPage --> ContactForm : loads (contact page only)
+    HTMLPage --> StyleSheet : styled by
+    I18n --> Dictionaries : reads
+    I18n --> Storage : saves language
+    ContactForm --> I18n : t(key) for error messages
+    UI --> I18n : t(key) for lightbox labels
