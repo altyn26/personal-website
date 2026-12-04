@@ -20,6 +20,10 @@ Out of scope: authentication, databases, server-side code, analytics, cookies, C
 - Never insert user input into HTML (`innerHTML`); use `textContent` and `encodeURIComponent`.
 - Fonts must cover all Kazakh letters: Ә Ғ Қ Ң Ө Ұ Ү Һ І.
 
+## Releases
+- Bump the asset version `?v=N` in every page's CSS/JS links on each release (the host caches CSS/JS for 7 days).
+- Deploy only `.htaccess`, `*.html` and `assets/` to `htdocs/`.
+
 ## Content rules (privacy, honesty)
 - Do not invent achievements, projects, grades, dates or quotes. If content is missing, ask the owner.
 - Never publish: phone numbers, home address, student ID, grades, documents, photos of other people.

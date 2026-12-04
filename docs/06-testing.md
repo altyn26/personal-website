@@ -26,8 +26,8 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 | TC-16 | A | Robustness | JavaScript turned off | Open Home with JS disabled at 375 px | English content visible; navigation visible | Before fix: blank cards, no nav (CR-01, CR-02). After fix: visible | PASS (after fix) | `evidence/nojs-mobile-before.png`, `functional.py` |
 | TC-17 | M | AC-14, NFR-05 | HTTPS | Type `http://altyngul.freedev.app` | Ends on `https://` | Chrome opened `https://` (`.app` is HSTS-preloaded; `.htaccess` 301 is the server fallback) | PASS | screenshot address bar |
 | TC-18 | M | AC-15, FR-12 | 404 on host | Open `https://altyngul.freedev.app/abc` | Custom 404 page in the chosen language | Custom page in Russian | PASS | screenshot 404 |
-| TC-19 | M | NFR-04 | Only own-domain requests | Deployed site → DevTools → Network → reload Home | Every request goes to `altyngul.freedev.app` | | TODO | screenshot Network tab |
-| TC-20 | M | NFR-05 | Security headers on host | DevTools → Network → `index.html` → Response Headers | `content-security-policy`, `x-content-type-options`, `x-frame-options` present (or recorded as a hosting limitation if InfinityFree strips them) | | TODO | screenshot headers |
+| TC-19 | M | NFR-04 | Only own-domain requests | Deployed site → DevTools → Network → reload Home | Every request goes to `altyngul.freedev.app` | 25 of 26 requests go to the site. The only other one is `gc.kis.v2.scr.kaspersky-labs.com/main.js`, injected into every page by the Kaspersky antivirus on my laptop; it is **blocked by the site's CSP** (red in DevTools). The site itself makes no third-party requests | PASS | screenshots: Network list, Kaspersky request |
+| TC-20 | M | NFR-05 | Security headers on host | DevTools → Network → `index.html` → Response Headers | `content-security-policy`, `x-content-type-options`, `x-frame-options` present (or recorded as a hosting limitation if InfinityFree strips them) | Content-Security-Policy and Permissions-Policy present on the host (InfinityFree keeps `mod_headers`). CSP proven active: it blocked the injected antivirus script. Found defect D-13: HTML sent with `Cache-Control: max-age=2592000` (30 days) | PASS (+ D-13) | screenshot Response Headers |
 | TC-21 | M | NFR-09 | Firefox / Edge | Open 3 pages, switch languages | Same look and behaviour as Chrome | | TODO | screenshot |
 | TC-22 | M | NFR-09, AC-12 | Real phone | Open the site on my phone (iOS Safari or Android Chrome); menu, language, gallery swipe | Works, no horizontal scroll, Kazakh letters correct | | TODO | phone screenshots |
 | TC-23 | M | AC-09 | Contact links on host | Click the email and Telegram links | Mail app opens with the address; Telegram opens @baisultanovaaa | | TODO | screenshot |
@@ -64,6 +64,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 | D-02 | Screenshot review | Long Kazakh heading "қызығушылықтар" clipped (gradient text) | Removed `max-width: 14ch` from page headings | `4946568` |
 | D-03 | My native-speaker review | Unnatural Kazakh phrases (greeting, buttons, hometown, motto label) | Rewritten | `3d1aa1d` |
 | D-04 | My review of my notes | Wrong author for "Большая четвёрка" in my own notes | Agatha Christie | `3d1aa1d` |
+| D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | fix commit |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 
 ## 4. Security and reliability checklist
