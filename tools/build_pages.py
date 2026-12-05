@@ -6,7 +6,7 @@ import json, re, html, hashlib, base64, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '3'  # asset version for cache busting (D-13); bump on every release
+V = '4'  # asset version for cache busting (D-13); bump on every release
 src = (ROOT / 'assets/js/i18n/en.js').read_text()
 EN = json.loads(src[src.index('= {') + 2: src.rindex('}') + 1])
 
@@ -178,10 +178,10 @@ def motto():
     </section>'''
 
 # ================= HOME =================
-features = [('education.html', 'edu', 'reading', 'wide'), ('projects.html', 'work', 'proj-marketplace', 'narrow contain'),
-            ('life.html', 'life', 'mountains', 'narrow'), ('contact.html', 'contact', 'cafe', 'wide')]
+features = [('education.html', 'edu', 'kbtu', 'wide'), ('projects.html', 'work', 'proj-marketplace', 'narrow contain'),
+            ('life.html', 'life', 'mountains', 'narrow'), ('contact.html', 'contact', None, 'wide noimg')]
 feat_html = '\n'.join(f'''          <a class="card feature lift reveal {cls}" href="{h}">
-            <div class="feature-img">{I(img, key=("proj.mk.img" if img.startswith("proj") else None))}</div>
+            {f'<div class="feature-img">{I(img, key=("proj.mk.img" if img.startswith("proj") else None))}</div>' if img else f'<div class="feature-img feature-mail" aria-hidden="true">{ic("mail", "icon icon-xl")}</div>'}
             <div class="feature-body">
               <div><small data-i18n="home.f.{k}.s">{t(f"home.f.{k}.s")}</small>{T(f"home.f.{k}.t", "h3")}</div>
               <span class="arrow-circle" aria-hidden="true">{ic("arrow")}</span>
@@ -202,8 +202,6 @@ home = f'''    <section class="hero">
         </div>
         <figure class="hero-figure">
           {I("hero", cls="main", lazy=False)}
-          {I("mountains", cls="accent")}
-          <figcaption>{ic("mountain")}<span data-i18n="home.photoTag">{t("home.photoTag")}</span></figcaption>
         </figure>
       </div>
     </section>
@@ -335,8 +333,7 @@ bento = f'''          <article class="tile photo t-nature reveal">
           <article class="tile photo t-walks reveal">
             {I("park")}
             <div>{T("tile.walks.t", "h2")}{T("tile.walks.d", "p")}</div>
-          </article>
-{tile("t-better", "sprout", "better")}'''
+          </article>'''
 
 books_html = '\n'.join(f'''          <button type="button" class="book book-{i} reveal" data-book-id="b{i}" aria-haspopup="dialog">
             <span class="b-title" data-i18n="book.b{i}.t">{t(f"book.b{i}.t")}</span>

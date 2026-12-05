@@ -26,6 +26,7 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 | File | What it shows | Source / author | Owner | Licence / permission | Other people visible |
 |---|---|---|---|---|---|
 | `assets/img/hero.webp` | Me on a bench near the KBTU main building | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
+| `assets/img/kbtu.webp` | Me smiling on a bench near the university building (added in v2.1) | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | One distant, unidentifiable person in the background |
 | `assets/img/reading.webp` | Me by a bookshelf | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/mountains.webp` | Me in the mountains | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/forest.webp` | Me among trees | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |

@@ -161,5 +161,7 @@ Changes after each teacher supervision checkpoint (fill in with the real feedbac
 
 Changes in iteration 2 (from my design brief, 2026-12-05): the first version was correct but looked generic (many identical white cards, pink shadows, gradients and emoji). I wrote a brief: one editorial visual system (cream / plum / rose / blush / sage), real photos and screenshots instead of icon cards, a new motto, case studies for projects (adding my team project Student Marketplace), a roadmap for plans, dark mode and gallery filters. Existing code, pages, three languages and tests were kept (no restart from zero).
 
+Changes after reviewing version 2 on the live site (2026-12-05): removed the "Closer to nature" sticker and the small round photo from the hero; new photo for the Education block; Contact block without a photo; removed the course start date; drama/anime titles kept in their original Russian form in the Kazakh version; removed the "Becoming a better version of myself" tile; removed the word "Explorer" from the tagline.
+
 Changes inside iteration 1 (from my own review):
 - Iteration 1: the first font choice (Manrope + Unbounded) was rejected because a glyph check showed it lacks Ә, Ғ, Қ, Ң, Ұ. The site switched to Nunito + Lora, which cover all Kazakh letters (R-01, NFR-08).

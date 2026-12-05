@@ -515,3 +515,11 @@ a[data-plain]:hover { color: inherit; }
 .feature-img img[src*="reading"] { object-position: center 35%; }
 .feature-img img[src*="cafe"] { object-position: center 40%; }
 .grid > details.course { align-self: start; }
+/* v2.1: contact block without a photo; bento without the 6th tile */
+.feature-mail { background: var(--plum); display: grid; place-items: center; color: var(--blush); }
+.feature-mail .icon-xl { width: 96px; height: 96px; stroke-width: 1; transition: transform .6s var(--ease); }
+.feature.noimg:hover .feature-mail .icon-xl { transform: translateY(-6px) rotate(-4deg); }
+.feature-img img[src*="kbtu"] { object-position: center 18%; }
+.t-stories { grid-row: span 2; }
+@media (max-width: 960px) { .t-stories { grid-row: span 1; grid-column: span 2; } }
+@media (max-width: 600px) { .t-stories { grid-column: span 1; } }
