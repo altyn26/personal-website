@@ -22,9 +22,13 @@ Out of scope: authentication, databases, server-side code, analytics, cookies, C
 - Never insert user input into HTML (`innerHTML`); use `textContent` and `encodeURIComponent`.
 - Fonts must cover all Kazakh letters: Ә Ғ Қ Ң Ө Ұ Ү Һ І.
 
+## Optional images
+- Book covers and posters are switched on only in `assets/js/media.js` (`show: true`, with `source`). Never download or add third-party images; the owner adds files she has rights to.
+- Page-specific scripts (e.g. `media.js`, `contact.js`) must load before `ui.js`.
+
 ## Releases
 - Bump the asset version `?v=N` in every page's CSS/JS links on each release (the host caches CSS/JS for 7 days).
-- Deploy only `.htaccess`, `*.html` and `assets/` to `htdocs/`.
+- Deploy only `.htaccess`, `*.html` and `assets/` to `htdocs/` (without `*.md`).
 
 ## Content rules (privacy, honesty)
 - Do not invent achievements, projects, grades, dates or quotes. If content is missing, ask the owner.

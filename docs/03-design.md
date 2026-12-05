@@ -229,6 +229,11 @@ classDiagram
 - Chosen: all colours are CSS variables; `data-theme="dark"` swaps them. A 1-line inline script in `<head>` applies the saved or system theme before the first paint (no white flash). Its SHA-256 hash is in the CSP, so no `'unsafe-inline'` is needed.
 - Trade-off: the inline script must stay byte-identical with the hash; `gen` script updates `.htaccess` automatically.
 
+**DD-07. Optional local cover and poster images with a CSS fallback (iteration 2d).**
+- Chosen: `assets/js/media.js` lists one file path, an on/off switch (`show`) and a `source` field for each book and each watchlist item. `ui.js` loads an image only when `show` is true; it is inserted only after it has loaded, so a missing file silently keeps the minimalist CSS cover. Images use `object-fit: cover`, keep the 3D spine, hover animation and dialog, and are decorative (`alt=""`) because titles stay in the text. The source is shown in the book dialog and on the poster, in the current language.
+- Folders: `assets/images/books/`, `assets/images/posters/`. Images are added by me only when I have the right or permission to use them; the AI assistant does not download or insert third-party covers.
+- Trade-off: one extra small script on the Life page; `media.js` must load before `ui.js` (found by tests, D-16).
+
 ## 5. Reuse and licences
 
 | Reused component | Where | Licence |

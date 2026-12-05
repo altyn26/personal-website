@@ -6,7 +6,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 
 ## 1. Test cases
 
-Automated suite after iteration 2c: **27 / 27** (gallery tests retired, Life page tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
+Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life page and optional-image tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
 
 | Test ID | Type | AC / NFR | What is tested | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@ Automated suite after iteration 2c: **27 / 27** (gallery tests retired, Life pag
 | TC-30 | A | AC-20, FR-17 | Case studies and course cards | Open a case study and a course card | Solution and contribution visible; card expands | As expected | PASS | `functional.py` output |
 | TC-31 | A | NFR-03, NFR-06 | Lighthouse after redesign (v2) | Lighthouse mobile, kk: Home, Life, Projects | Accessibility ≥ 95, Performance ≥ 85 | Accessibility 100 / 100 / 100 (after fixing heading order on Life, D-14); Performance 85 / 85 / 93 | PASS | `evidence/lighthouse/v2-*.html` |
 | TC-32 | A | AC-21 | Life page content (2c) | Open Life | 5 posters; Senate collage with 4 captioned photos | As expected | PASS | `functional.py` output |
+| TC-33 | A | DD-07 | Optional cover/poster images | Test config (stand-in images from the site) via a mocked `media.js`: one book with image, one with a missing file, one switched off; one poster with image | Image shown with `object-fit: cover`; missing file → CSS cover; off → CSS cover; dialog shows "Image source: …"; poster credit re-translated to Kazakh | As expected | PASS | `functional.py` output |
 | TC-26 | M | Reliability | Source backup | Repository on GitHub, release tag | Latest commit on GitHub equals the deployed files | | TODO | GitHub screenshot |
 
 ## 2. Traceability (acceptance criteria → tests)
@@ -79,6 +80,7 @@ Automated suite after iteration 2c: **27 / 27** (gallery tests retired, Life pag
 | D-04 | My review of my notes | Wrong author for "Большая четвёрка" in my own notes | Agatha Christie | `3d1aa1d` |
 | D-14 | Lighthouse (v2) | Life page skipped a heading level (h1 → h3 in the bento tiles) | Tile titles are now h2 | `92c4e2d` |
 | D-15 | Screenshot review (v2) | Kazakh greeting broke before the dash on phones ("Сәлем, мен / — Алтынгүл") | Non-breaking space before the dash | `92c4e2d` |
+| D-16 | TC-33 (automated) | `ui.js` ran before `media.js`, so the image settings were not read: deferred scripts run when `readyState` is already "interactive" | Page scripts like `media.js` now load before `ui.js` | 2d commit |
 | D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | `488fcbd` |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 

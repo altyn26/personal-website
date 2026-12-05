@@ -6,7 +6,7 @@ import json, re, html, hashlib, base64, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '6'  # asset version for cache busting (D-13); bump on every release
+V = '7'  # asset version for cache busting (D-13); bump on every release
 src = (ROOT / 'assets/js/i18n/en.js').read_text()
 EN = json.loads(src[src.index('= {') + 2: src.rindex('}') + 1])
 
@@ -95,8 +95,8 @@ def page(name, body, scripts=()):
   <script src="assets/js/i18n/kk.js?v={V}" defer></script>
   <script src="assets/js/i18n/ru.js?v={V}" defer></script>
   <script src="assets/js/i18n/en.js?v={V}" defer></script>
-  <script src="assets/js/i18n.js?v={V}" defer></script>
-  <script src="assets/js/ui.js?v={V}" defer></script>{extra}
+  <script src="assets/js/i18n.js?v={V}" defer></script>{extra}
+  <script src="assets/js/ui.js?v={V}" defer></script>
 </head>
 <body data-page="{name}">
   <a class="skip-link" href="#main" data-i18n="ui.skip">{t("ui.skip")}</a>
@@ -310,7 +310,7 @@ education = f'''{hero("edu.title", "edu.lead", "edu.eyebrow")}
 # ================= LIFE =================
 watch = [('drama', 'reply', True), ('drama', 'melon', True), ('anime', 'apo', False), ('anime', 'voice', False), ('anime', 'saka', False)]
 posters_html = '\n'.join(
-    f'''          <li class="poster poster-{i} reveal"><small data-i18n="watch.{kind}">{t(f"watch.{kind}")}</small>{T(f"watch.{k}.t", "strong")}{T(f"watch.{k}.d", "span") if d else ""}</li>'''
+    f'''          <li class="poster poster-{i} reveal" data-poster-id="{k}"><small data-i18n="watch.{kind}">{t(f"watch.{kind}")}</small>{T(f"watch.{k}.t", "strong")}{T(f"watch.{k}.d", "span") if d else ""}</li>'''
     for i, (kind, k, d) in enumerate(watch, 1))
 
 def tile(cls, icon, k, extra=''):
@@ -399,6 +399,7 @@ life = f'''{LIFE_HERO}
         <p class="dialog-meta"><span data-book="a"></span><span><span data-i18n="lib.genre">{t("lib.genre")}</span>: <span data-book="g"></span></span></p>
         <p data-book="d"></p>
         <p class="hint" data-book="o"></p>
+        <p class="hint" data-book="src"></p>
       </div>
     </dialog>
 
@@ -569,7 +570,7 @@ nf = f'''    <section class="not-found">
 # inline style attributes are not allowed by the CSP (CR-06): use a class instead
 projects = projects.replace(' style="text-decoration:none;color:inherit"', ' data-plain')
 
-pages = {'index.html': ('home', home, ()), 'education.html': ('education', education, ()), 'life.html': ('life', life, ()),
+pages = {'index.html': ('home', home, ()), 'education.html': ('education', education, ()), 'life.html': ('life', life, ('media.js',)),
          'projects.html': ('projects', projects, ()), 'contact.html': ('contact', contact, ('contact.js',)), '404.html': ('404', nf, ())}
 for fn, (n, b, s) in pages.items():
     out = page(n, b, s)

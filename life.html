@@ -9,14 +9,15 @@
   <meta name="theme-color" content="#f8f3ec">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=6">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("site-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <script src="assets/js/i18n/kk.js?v=6" defer></script>
-  <script src="assets/js/i18n/ru.js?v=6" defer></script>
-  <script src="assets/js/i18n/en.js?v=6" defer></script>
-  <script src="assets/js/i18n.js?v=6" defer></script>
-  <script src="assets/js/ui.js?v=6" defer></script>
+  <script src="assets/js/i18n/kk.js?v=7" defer></script>
+  <script src="assets/js/i18n/ru.js?v=7" defer></script>
+  <script src="assets/js/i18n/en.js?v=7" defer></script>
+  <script src="assets/js/i18n.js?v=7" defer></script>
+  <script src="assets/js/media.js?v=7" defer></script>
+  <script src="assets/js/ui.js?v=7" defer></script>
 </head>
 <body data-page="life">
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -135,6 +136,7 @@
         <p class="dialog-meta"><span data-book="a"></span><span><span data-i18n="lib.genre">Genre</span>: <span data-book="g"></span></span></p>
         <p data-book="d"></p>
         <p class="hint" data-book="o"></p>
+        <p class="hint" data-book="src"></p>
       </div>
     </dialog>
 
@@ -145,11 +147,11 @@
           
         </div>
         <ul class="posters">
-          <li class="poster poster-1 reveal"><small data-i18n="watch.drama">K-drama</small><strong data-i18n="watch.reply.t">Reply 1988 (2015)</strong><span data-i18n="watch.reply.d">Family, friendship and nostalgia.</span></li>
-          <li class="poster poster-2 reveal"><small data-i18n="watch.drama">K-drama</small><strong data-i18n="watch.melon.t">Twinkling Watermelon (2023)</strong><span data-i18n="watch.melon.d">Youth, music and family.</span></li>
-          <li class="poster poster-3 reveal"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.apo.t">The Apothecary Diaries (2023)</strong></li>
-          <li class="poster poster-4 reveal"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.voice.t">A Silent Voice (2016)</strong></li>
-          <li class="poster poster-5 reveal"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.saka.t">Sakamoto Days (2025)</strong></li>
+          <li class="poster poster-1 reveal" data-poster-id="reply"><small data-i18n="watch.drama">K-drama</small><strong data-i18n="watch.reply.t">Reply 1988 (2015)</strong><span data-i18n="watch.reply.d">Family, friendship and nostalgia.</span></li>
+          <li class="poster poster-2 reveal" data-poster-id="melon"><small data-i18n="watch.drama">K-drama</small><strong data-i18n="watch.melon.t">Twinkling Watermelon (2023)</strong><span data-i18n="watch.melon.d">Youth, music and family.</span></li>
+          <li class="poster poster-3 reveal" data-poster-id="apo"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.apo.t">The Apothecary Diaries (2023)</strong></li>
+          <li class="poster poster-4 reveal" data-poster-id="voice"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.voice.t">A Silent Voice (2016)</strong></li>
+          <li class="poster poster-5 reveal" data-poster-id="saka"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.saka.t">Sakamoto Days (2025)</strong></li>
         </ul>
       </div>
     </section>

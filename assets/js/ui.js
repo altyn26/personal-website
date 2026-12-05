@@ -1,5 +1,6 @@
 /*
- * ui.js — mobile menu, theme switch, back-to-top, scroll reveal and the book dialog. Depends on i18n.js (window.I18n) for labels.
+ * ui.js — mobile menu, theme switch, back-to-top, scroll reveal, the book dialog
+ * and optional local cover/poster images (configured in media.js). Depends on i18n.js (window.I18n) for labels.
  */
 (function () {
   "use strict";
@@ -85,6 +86,12 @@
         var el = dialog.querySelector('[data-book="' + f + '"]');
         if (el) el.textContent = window.I18n.t("book." + current + "." + f);
       });
+      /* image source line, only when a cover image is shown */
+      var src = dialog.querySelector('[data-book="src"]');
+      var btn = document.querySelector('[data-book-id="' + current + '"]');
+      var info = mediaInfo("books", current);
+      if (src) src.textContent = (btn && btn.classList.contains("has-cover") && info && info.source)
+        ? window.I18n.t("media.source") + ": " + info.source : "";
     }
     document.querySelectorAll("[data-book-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -98,8 +105,40 @@
     document.addEventListener("langchange", function () { if (dialog.open && current) fill(); });
   }
 
+  /* ---------- Optional local images (media.js) ---------- */
+  function mediaInfo(group, id) {
+    var m = window.SITE_MEDIA && window.SITE_MEDIA[group];
+    return m && m[id] ? m[id] : null;
+  }
+  function initMedia() {
+    function attach(el, group, id) {
+      var info = mediaInfo(group, id);
+      if (!info || !info.show || !info.file) return;          /* keep the CSS design */
+      var img = new Image();
+      img.className = "cover-img";
+      img.alt = "";                                           /* decorative: the text stays in the page */
+      img.decoding = "async";
+      img.addEventListener("load", function () {
+        el.insertBefore(img, el.firstChild);
+        el.classList.add("has-cover");
+        if (group === "posters" && info.source) {
+          var credit = document.createElement("small");
+          credit.className = "credit";
+          var label = function () { credit.textContent = window.I18n.t("media.source") + ": " + info.source; };
+          label();
+          document.addEventListener("langchange", label);
+          el.appendChild(credit);
+        }
+      });
+      img.addEventListener("error", function () { /* missing file: fall back silently to the CSS cover */ });
+      img.src = info.file;
+    }
+    document.querySelectorAll("[data-book-id]").forEach(function (el) { attach(el, "books", el.getAttribute("data-book-id")); });
+    document.querySelectorAll("[data-poster-id]").forEach(function (el) { attach(el, "posters", el.getAttribute("data-poster-id")); });
+  }
+
   function init() {
-    initMenu(); initTheme(); initScroll(); initReveal(); initBooks();
+    initMenu(); initTheme(); initScroll(); initReveal(); initMedia(); initBooks();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

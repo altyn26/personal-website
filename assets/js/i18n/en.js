@@ -148,6 +148,7 @@ window.SITE_I18N.en = {
   "lib.title": "Stories that stayed with me",
   "lib.lead": "Some books are more than just stories.",
   "lib.hint": "Click a book to learn more about it.",
+  "media.source": "Image source",
   "lib.genre": "Genre",
   "book.b1.t": "Gently to Yourself",
   "book.b1.o": "Original title: «Нежно к себе» (English title translated by me)",

@@ -50,7 +50,7 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 
 Excluded project: `expense-tracker-cli` on my GitHub is a fork of another developer's repository, so it is not presented as my project.
 
-Iteration 2c: eight personal photos used only in the old gallery were removed from the site (cafe, forest, study, sunset, curly, hoodie, peace, night). A Digital Week photo with a friend was first left out; after my friend agreed, it replaced my solo Digital Week photo. The volunteer-badge selfie was removed at my request. Book covers and drama/anime posters: I asked for real covers; the AI declined to add them (copyrighted images), so the CSS spines and typographic posters stay.
+Iteration 2c: eight personal photos used only in the old gallery were removed from the site (cafe, forest, study, sunset, curly, hoodie, peace, night). A Digital Week photo with a friend was first left out; after my friend agreed, it replaced my solo Digital Week photo. The volunteer-badge selfie was removed at my request. Book covers and drama/anime posters: I asked for real covers; the AI declined to add them (copyrighted images), so the CSS spines and typographic posters stay. In iteration 2d the site got a technical option to show local cover/poster images (`assets/js/media.js`, folders `assets/images/books` and `assets/images/posters`) with a required `source` field. I will add only images I have the right or permission to use; currently none are switched on.
 
 Excluded photo: one selfie with a recognisable person in the background was not used, because I don't have that person's permission. One duplicate photo was also removed. Photo metadata (EXIF, including any GPS location) was removed when the images were converted to WebP.
 

@@ -24,6 +24,7 @@ assets/js/i18n/           kk.js, ru.js, en.js — all text content
 assets/js/                i18n.js (engine), ui.js (menu, reveal, lightbox), contact.js (form)
 assets/fonts/             Golos Text, Cormorant Garamond (woff2) + OFL licences
 assets/img/               photos (WebP, metadata removed)
+assets/images/            optional book covers / posters (see assets/js/media.js)
 docs/                     requirements, privacy review, design, UML sources, tests, AI log
 ```
 
