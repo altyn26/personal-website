@@ -75,8 +75,8 @@ Automated suite after version 2: **30 / 30** functional checks pass (`python3 to
 | D-02 | Screenshot review | Long Kazakh heading "қызығушылықтар" clipped (gradient text) | Removed `max-width: 14ch` from page headings | `4946568` |
 | D-03 | My native-speaker review | Unnatural Kazakh phrases (greeting, buttons, hometown, motto label) | Rewritten | `3d1aa1d` |
 | D-04 | My review of my notes | Wrong author for "Большая четвёрка" in my own notes | Agatha Christie | `3d1aa1d` |
-| D-14 | Lighthouse (v2) | Life page skipped a heading level (h1 → h3 in the bento tiles) | Tile titles are now h2 | v2 commit |
-| D-15 | Screenshot review (v2) | Kazakh greeting broke before the dash on phones ("Сәлем, мен / — Алтынгүл") | Non-breaking space before the dash | v2 commit |
+| D-14 | Lighthouse (v2) | Life page skipped a heading level (h1 → h3 in the bento tiles) | Tile titles are now h2 | `92c4e2d` |
+| D-15 | Screenshot review (v2) | Kazakh greeting broke before the dash on phones ("Сәлем, мен / — Алтынгүл") | Non-breaking space before the dash | `92c4e2d` |
 | D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | `488fcbd` |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 
