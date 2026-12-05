@@ -1,15 +1,27 @@
-# Reflection
+# Personal Reflection
 
-> Draft prepared with the AI assistant from our working session. I must rewrite it in my own words before submission.
+Before starting this project, I thought vibe coding was simply writing a good prompt and getting a ready website. I did not expect that I would spend so much time reviewing, testing and improving the result.
 
-When I started, I thought vibe coding meant writing one good prompt and getting a website back. The first prompt did produce a working site in a few hours: five pages, three languages and animations. But the most important work happened after that first output, when I had to check whether the site was true, safe and really mine.
+With my first prompt, I got a working website with five pages, three languages and animations in just a few hours. At first, I was happy with the result. However, after looking at the website several times, I realized that it did not really reflect my personality. It looked nice, but the design was quite generic, with similar cards, gradients and emojis.
 
-The first version looked bright and complete, but it was generic: many identical white cards, pink gradients and emoji. On the second day I wrote my own design brief, compared three directions (editorial, developer, scrapbook) and chose a "Soft Editorial" style with a cream and plum palette. I kept the existing code and the three languages instead of starting again, and I reviewed every version on the live site. I removed things that did not feel like me: a sticker on the home photo, the word "explorer", personal photos in a gallery and a section with illustrations. The site changed a lot between my first prompt and the launch, and most of those changes came from my own review, not from the AI.
+I wanted to create something more personal, something that I would actually like to use as my portfolio in the future, not just submit as a university assignment.
 
-Checking was the part that taught me the most. Automated tests and Lighthouse found problems that I would not have seen: with JavaScript off the page looked empty, gradient headings had low contrast, one script loaded too late, and the free host cached pages for thirty days, so updates were invisible. Several fonts did not contain Kazakh letters, which I would only have noticed after publishing. The agentic review gave eleven findings; I accepted eight, changed one and rejected two because they would send visitors' data to a third party or go against my design decisions. I learned that an AI review is useful only when every finding can be reproduced.
+On the second day, I started looking at different design ideas. I compared three styles: Editorial, Developer and Scrapbook. Finally, I chose Soft Editorial because I liked its typography, soft colors and minimalistic design. I decided to improve the existing website instead of creating everything from scratch.
 
-I also had to check content. The AI did not invent achievements, but some details needed my correction: the author of one book in my own notes was wrong, one repository on my GitHub was a fork of someone else's project, and my Kazakh text sounded unnatural in places. For the team project I described only my real role as a tester. I asked a friend before publishing a photo with her.
+During the process, I changed my mind several times. I removed unnecessary decorations, changed some descriptions, improved the layout and decided to remove the separate photo gallery because I already had enough personal photos on other pages. I reviewed each new version and gave the AI more specific instructions based on what I liked and what I wanted to change.
 
-Some limits remain. Search engines will mostly see the English fallback text, because translation happens in the browser. The contact form depends on the visitor's mail app. The free host adds an anti-bot check and does not allow sending email. The book covers and posters belong to their publishers; I added them myself with their sources and can switch them off at any time.
+Another important part of this project was testing. Before this assignment, I mostly paid attention to how a website looked. During this project, I understood that a beautiful website does not always mean a good website.
 
-Next, I want to add real results from my Data Analytics course, use photos of my own book copies instead of covers from websites, and run a user test with more people. The main thing I take from this project is that AI makes writing code fast, but the responsibility for what is published — truth, privacy, accessibility and quality — stays with me.
+Automated tests and Lighthouse helped me find several problems related to accessibility, JavaScript, color contrast, fonts and hosting. For example, some fonts did not support Kazakh letters, and some updates were not visible because of the hosting cache.
+
+The AI review identified eleven issues. I accepted eight suggestions, modified one and rejected two. I understood that I do not have to accept every AI suggestion. Some suggestions did not match my design ideas or privacy requirements. It was important for me to understand why each change was necessary.
+
+I also checked all the personal information on the website. I corrected some information about books, checked my GitHub repositories and improved the Kazakh translations. When describing our team project, I mentioned my actual role as a tester instead of taking credit for the whole project. I also asked my friend for permission before publishing a photo with her.
+
+There are still some limitations. The contact form works through the user's email application, and the free hosting service has some restrictions. The website also uses JavaScript for translations, which can affect how search engines see its content. I added book covers and posters myself and included their sources, although I understand that these images belong to their copyright holders.
+
+In the future, I would like to continue improving this website. I want to add my Data Analytics projects after completing my course, take my own photos of books and ask more people to test the website. I hope this project can become a real personal portfolio that I can use even after university.
+
+The most important thing I learned is that vibe coding is not just about writing prompts. It is also about making decisions, checking information, testing results and taking responsibility for the final product.
+
+AI helped me create the website faster, but I was the one who decided what my website should look like, what information it should contain and what I wanted to share with other people.
