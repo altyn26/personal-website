@@ -6,6 +6,8 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 
 ## 1. Test cases
 
+Automated suite after version 2: **30 / 30** functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
+
 | Test ID | Type | AC / NFR | What is tested | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
 | TC-01 | A | AC-01 | Introduction on first screen | Open `index.html` at 360×640 and 375×740 | Name, ҚБТУ/KBTU, major and year visible without scrolling | Visible | PASS | `shots/mobile-*-index.png` |
@@ -33,6 +35,11 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 | TC-23 | M | AC-09 | Contact links on host | Click the email and Telegram links | Mail app opens with the address; Telegram opens @baisultanovaaa | | TODO | screenshot |
 | TC-24 | U | US-01…US-07 | Test with another person | Follow `docs/07-user-test.md` | Tasks completed; problems recorded | | TODO | notes + screenshots |
 | TC-25 | M | NFR-05 | Secrets and account security | `git grep -nIE "password\|passwd\|secret\|api[_-]?key\|token"`; check GitHub 2FA | No secrets; 2FA on | `git grep`: only words in documentation, no values; 2FA enabled 2026-12-04 | PASS | screenshot of GitHub 2FA page |
+| TC-27 | A | AC-17, FR-14 | Theme switch | Click the theme button; open the next page | `data-theme="dark"`; kept on the next page; text contrast ≥ 4.5:1 in dark (calculated: 8.5 – 15:1) | As expected | PASS | `functional.py` output |
+| TC-28 | A | AC-18, FR-15 | Gallery filter | Click "Nature", open a photo, press → | Only nature photos visible; lightbox stays inside them | As expected | PASS | `functional.py` output |
+| TC-29 | A | AC-19, FR-16 | Book dialog | Click the 2nd book; press Esc | Dialog opens with author and genre; Esc closes it | As expected | PASS | `functional.py` output |
+| TC-30 | A | AC-20, FR-17 | Case studies and course cards | Open a case study and a course card | Solution and contribution visible; card expands | As expected | PASS | `functional.py` output |
+| TC-31 | A | NFR-03, NFR-06 | Lighthouse after redesign (v2) | Lighthouse mobile, kk: Home, Life, Projects | Accessibility ≥ 95, Performance ≥ 85 | Accessibility 100 / 100 / 100 (after fixing heading order on Life, D-14); Performance 85 / 85 / 93 | PASS | `evidence/lighthouse/v2-*.html` |
 | TC-26 | M | Reliability | Source backup | Repository on GitHub, release tag | Latest commit on GitHub equals the deployed files | | TODO | GitHub screenshot |
 
 ## 2. Traceability (acceptance criteria → tests)
@@ -55,6 +62,10 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 | AC-14 | NFR-05 | TC-17 | PASS |
 | AC-15 | FR-12 | TC-18 | PASS |
 | AC-16 | NFR-03 | TC-13 | PASS |
+| AC-17 | FR-14 | TC-27 | PASS |
+| AC-18 | FR-15 | TC-28 | PASS |
+| AC-19 | FR-16 | TC-29 | PASS |
+| AC-20 | FR-17 | TC-30 | PASS |
 
 ## 3. Defects found and fixed
 
@@ -64,6 +75,8 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 | D-02 | Screenshot review | Long Kazakh heading "қызығушылықтар" clipped (gradient text) | Removed `max-width: 14ch` from page headings | `4946568` |
 | D-03 | My native-speaker review | Unnatural Kazakh phrases (greeting, buttons, hometown, motto label) | Rewritten | `3d1aa1d` |
 | D-04 | My review of my notes | Wrong author for "Большая четвёрка" in my own notes | Agatha Christie | `3d1aa1d` |
+| D-14 | Lighthouse (v2) | Life page skipped a heading level (h1 → h3 in the bento tiles) | Tile titles are now h2 | v2 commit |
+| D-15 | Screenshot review (v2) | Kazakh greeting broke before the dash on phones ("Сәлем, мен / — Алтынгүл") | Non-breaking space before the dash | v2 commit |
 | D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | `488fcbd` |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 

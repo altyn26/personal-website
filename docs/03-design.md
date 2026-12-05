@@ -15,6 +15,8 @@ Source: `docs/diagrams/sitemap.mmd`. All five main pages are linked from the hea
 
 ## 2. Low-fidelity wireframes
 
+> Version 2 keeps the same frame (header with logo, navigation, language and theme switch; content; footer). Home now has: text left + arched photo right, "Currently learning" strip, "A little introduction" with facts, four large image blocks, and the dark motto block. The wireframes below are from version 1.
+
 ### Desktop (≥ 900 px)
 
 ```
@@ -162,8 +164,12 @@ classDiagram
     }
     class UI {
         +initMenu()
+        +initTheme()
+        +initScroll()
         +initReveal()
+        +initFilters()
         +initLightbox()
+        +initBooks()
     }
     class ContactForm {
         +validate() bool
@@ -173,6 +179,7 @@ classDiagram
     class Storage {
         <<browser localStorage>>
         site-lang
+        site-theme
     }
     class StyleSheet {
         <<style.css + fonts.css>>
@@ -186,6 +193,7 @@ classDiagram
     HTMLPage --> StyleSheet : styled by
     I18n --> Dictionaries : reads
     I18n --> Storage : saves language
+    UI --> Storage : saves theme
     ContactForm --> I18n : t(key) for error messages
     UI --> I18n : t(key) for lightbox labels
 ```
@@ -204,7 +212,7 @@ classDiagram
 - Trade-offs: needs a configured mail app on the visitor's device. Mitigated by showing the email address and Telegram next to the form.
 
 **DD-03. Self-hosted fonts chosen by Kazakh glyph coverage.**
-- Chosen: Nunito (body) and Lora (headings), served from the site itself.
+- Chosen (v1): Nunito (body) and Lora (headings); (v2): Golos Text (body) and Cormorant Garamond (display). Served from the site itself.
 - Benefits: no requests to Google (privacy, NFR-04); guaranteed Kazakh letters (NFR-08).
 - Trade-offs: about 250 KB of font files in the repository; the files must be updated manually.
 - Evidence: Manrope and Unbounded were rejected after a fontTools check found them missing Ә, Ғ, Қ, Ң, Ұ.
@@ -212,12 +220,21 @@ classDiagram
 **DD-04. No authentication.**
 - The brief makes login optional and gives no credit for a cosmetic login. No private content is published, so there is nothing to protect. This removes a whole class of security risks.
 
+**DD-05. Version 2: one editorial visual system instead of many card styles (iteration 2).**
+- Chosen: "Soft Editorial" — cream background, plum text, rose accent, blush and sage supports; display serif (Cormorant Garamond) with a calm sans body (Golos Text); thin borders, modest radii, line icons; each page has its own composition (Home hero + feature blocks, Education timeline + expandable courses, Life bento grid + book shelf + filtered gallery, Projects featured case + case studies + roadmap, Contact business card).
+- Benefits: the site reads like a personal magazine, not a template; fewer repeated components; better contrast (all text ≥ 4.8:1 in light and dark).
+- Trade-offs: a second font pair had to be checked for Kazakh letters again (Fraunces and DM Serif Display were rejected: 0 of 18 Kazakh letters); more page-specific CSS.
+
+**DD-06. Dark mode with CSS variables.**
+- Chosen: all colours are CSS variables; `data-theme="dark"` swaps them. A 1-line inline script in `<head>` applies the saved or system theme before the first paint (no white flash). Its SHA-256 hash is in the CSP, so no `'unsafe-inline'` is needed.
+- Trade-off: the inline script must stay byte-identical with the hash; `gen` script updates `.htaccess` automatically.
+
 ## 5. Reuse and licences
 
 | Reused component | Where | Licence |
 |---|---|---|
-| Nunito font (@fontsource/nunito) | `assets/fonts/nunito-*` | SIL OFL 1.1 — `assets/fonts/OFL-Nunito.txt` |
-| Lora font (@fontsource/lora) | `assets/fonts/lora-*` | SIL OFL 1.1 — `assets/fonts/OFL-Lora.txt` |
+| Golos Text font (@fontsource/golos-text) | `assets/fonts/golos-text-*` | SIL OFL 1.1 — `assets/fonts/OFL-GolosText.txt` |
+| Cormorant Garamond font (@fontsource/cormorant-garamond) | `assets/fonts/cormorant-garamond-*` | SIL OFL 1.1 — `assets/fonts/OFL-CormorantGaramond.txt` |
 | Mermaid (diagram syntax only, rendered by GitHub) | `docs/diagrams/*.mmd` | MIT (not shipped with the site) |
 
 No JavaScript or CSS frameworks are used; all code is original to this project.

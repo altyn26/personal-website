@@ -11,6 +11,7 @@ A personal website in Kazakh, Russian and English, built for **Software Engineer
 - Language switch (ҚАЗ / РУС / ENG) on every page; the choice is remembered; `?lang=kk|ru|en` works in links
 - Responsive layout from 320 px, mobile menu, photo gallery with a keyboard-accessible lightbox
 - Contact form with validation in three languages; it opens the visitor's mail app (nothing is sent to the server)
+- Version 2 ("Soft Editorial"): light/dark theme, case studies, book shelf with dialogs, gallery filters, roadmap
 - Animations that turn off when the system "reduce motion" setting is on
 - No cookies, analytics, frameworks or third-party requests; fonts are self-hosted
 
@@ -21,7 +22,7 @@ index.html  education.html  life.html  projects.html  contact.html  404.html
 assets/css/               fonts.css, style.css
 assets/js/i18n/           kk.js, ru.js, en.js — all text content
 assets/js/                i18n.js (engine), ui.js (menu, reveal, lightbox), contact.js (form)
-assets/fonts/             Nunito, Lora (woff2) + OFL licences
+assets/fonts/             Golos Text, Cormorant Garamond (woff2) + OFL licences
 assets/img/               photos (WebP, metadata removed)
 docs/                     requirements, privacy review, design, UML sources, tests, AI log
 ```

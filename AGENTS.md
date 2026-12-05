@@ -17,6 +17,8 @@ Out of scope: authentication, databases, server-side code, analytics, cookies, C
 - Every `<img>` needs `width`, `height` and a translated `alt`. Photos are WebP, ≤ 1100 px, with no metadata.
 - Styles live in `assets/css/style.css`; use the CSS variables in `:root`. Text must keep a contrast of ≥ 4.5:1.
 - Any new animation must be disabled by the `prefers-reduced-motion` block.
+- Colours only through the CSS variables in `:root` and `:root[data-theme="dark"]`; check both themes.
+- The inline `<head>` script must match the CSP hash in `.htaccess`.
 - Never insert user input into HTML (`innerHTML`); use `textContent` and `encodeURIComponent`.
 - Fonts must cover all Kazakh letters: Ә Ғ Қ Ң Ө Ұ Ү Һ І.
 

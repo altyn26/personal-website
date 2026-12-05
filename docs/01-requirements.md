@@ -62,6 +62,10 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 | FR-11 | The Contact page has a form (name, email, message) that validates input and shows error messages in the selected language. When the input is valid, it opens a pre-filled email in the visitor's mail app. | Should |
 | FR-12 | An unknown URL shows a custom 404 page in the selected language with a link back home. | Should |
 | FR-13 | On narrow screens the navigation collapses into a menu button that opens and closes the menu. | Must |
+| FR-14 | *(Iteration 2)* Every page has a light/dark theme switch; the choice is remembered, and the system setting is used by default. | Should |
+| FR-15 | *(Iteration 2)* The gallery can be filtered (All, Nature, University, Everyday life); the lightbox moves only through the visible photos. | Could |
+| FR-16 | *(Iteration 2)* The book shelf opens a dialog with title, author, genre and a short note for each book. | Could |
+| FR-17 | *(Iteration 2)* Projects are shown as case studies: problem, solution, technologies, my contribution and a code link. | Should |
 
 ## 3. Non-functional requirements
 
@@ -111,6 +115,12 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 - AC-15. Given I open a URL that does not exist, when the page loads, then I see the custom 404 page with a link back home.
 - AC-16. Given my system has "reduce motion" on, when I open any page, then the decorative animations are turned off.
 
+**US-09 (iteration 2). Personal, readable portfolio.** As a visitor, I want a calm editorial design with a dark mode and richer project and life sections, so that the site feels personal and is easy to read at any time of day. (FR-14 – FR-17)
+- AC-17. Given any page, when I press the theme button, then the colours switch to dark, the button state changes, and the next page opens in the same theme.
+- AC-18. Given the gallery, when I choose "Nature", then only nature photos are visible, and the lightbox arrows move only between them.
+- AC-19. Given the book shelf, when I click a book or press Enter on it, then a dialog with author and genre opens; Esc closes it.
+- AC-20. Given Projects, when I open a case study, then I see the solution and my contribution, and the code link opens GitHub.
+
 ## 5. Prioritised backlog
 
 | # | Item | Links | Priority | Iteration |
@@ -136,6 +146,7 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 |---|---|---|
 | 1 | 2026-12-04 | Requirements, design, first working version (local) |
 | 2 | 2026-12-05 | Deployment, tests, agentic review, corrections |
+| 2b | 2026-12-05 | Redesign (version 2) from my own design brief: Soft Editorial style, new Home/Education/Life/Projects layouts, dark mode, case studies |
 | 3 | 2026-12-06 | Final evidence, report, submission |
 
 Changes after each teacher supervision checkpoint (fill in with the real feedback received):
@@ -147,6 +158,8 @@ Changes after each teacher supervision checkpoint (fill in with the real feedbac
 | #03 Prototype review | | | |
 | #04 Quality review | | | |
 | #05 Launch review | | | |
+
+Changes in iteration 2 (from my design brief, 2026-12-05): the first version was correct but looked generic (many identical white cards, pink shadows, gradients and emoji). I wrote a brief: one editorial visual system (cream / plum / rose / blush / sage), real photos and screenshots instead of icon cards, a new motto, case studies for projects (adding my team project Student Marketplace), a roadmap for plans, dark mode and gallery filters. Existing code, pages, three languages and tests were kept (no restart from zero).
 
 Changes inside iteration 1 (from my own review):
 - Iteration 1: the first font choice (Manrope + Unbounded) was rejected because a glyph check showed it lacks Ә, Ғ, Қ, Ң, Ұ. The site switched to Nunito + Lora, which cover all Kazakh letters (R-01, NFR-08).

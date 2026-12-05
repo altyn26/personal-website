@@ -22,8 +22,12 @@ classDiagram
     }
     class UI {
         +initMenu()
+        +initTheme()
+        +initScroll()
         +initReveal()
+        +initFilters()
         +initLightbox()
+        +initBooks()
     }
     class ContactForm {
         +validate() bool
@@ -33,6 +37,7 @@ classDiagram
     class Storage {
         <<browser localStorage>>
         site-lang
+        site-theme
     }
     class StyleSheet {
         <<style.css + fonts.css>>
@@ -46,5 +51,6 @@ classDiagram
     HTMLPage --> StyleSheet : styled by
     I18n --> Dictionaries : reads
     I18n --> Storage : saves language
+    UI --> Storage : saves theme
     ContactForm --> I18n : t(key) for error messages
     UI --> I18n : t(key) for lightbox labels

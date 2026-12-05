@@ -39,8 +39,9 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 | `assets/img/night.webp` | Evening selfie by a river | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/proj-chapter.webp` | Screenshot of my Chapter Club Flutter app | My own coursework (repo `flutter-2026-altyngul`) | Altyngul Baisultanova | Mine | No (book titles in the app are sample data) |
 | `assets/img/proj-campus.webp` | Screenshot of my Smart Campus web app | My own coursework (repo `smart-campus`) | Altyngul Baisultanova | Mine; the campus data in it is fictional | No |
-| Fonts Nunito, Lora (`assets/fonts/`) | Typefaces | Google Fonts via the @fontsource npm packages | Their authors | SIL Open Font License 1.1 (licence files included) | — |
-| Icons (emoji) | Hobby icons | Unicode emoji rendered by the visitor's system font | — | No files are shipped | — |
+| `assets/img/proj-marketplace.webp` | Statistics page of the Student Marketplace team project (a page I added) | Screenshot I made from the project's local demo; all names and numbers are the project's fictional seed data | Team 11 project; page built by me | Used with the team's public repository (github.com/imcringeabl/student-marketplace) | No real people |
+| Fonts Golos Text, Cormorant Garamond (`assets/fonts/`, version 2) | Typefaces | Google Fonts via the @fontsource npm packages | Their authors | SIL Open Font License 1.1 (licence files included) | — |
+| Line icons (version 2) | Inline SVG icons in the pages | Drawn for this site as simple strokes (no icon library) | Altyngul Baisultanova | Part of the MIT-licensed code | — |
 
 Excluded project: `expense-tracker-cli` on my GitHub is a fork of another developer's repository, so it is not presented as my project.
 
@@ -71,7 +72,7 @@ Subdomain note: the brief allows a subdomain like `StudentID.freedev.app`. To av
 
 **Oversharing.** A personal website is public and indexed by search engines, and photos can be copied. I publish only the details marked "Public" above. Photos were stripped of location metadata. Photos that clearly show the place I live or other people were left out. The footer asks visitors not to reuse my photos.
 
-**Copyright.** All photos are mine. Book covers are copyrighted, so I show book titles and authors with my own notes and draw the "covers" with CSS gradients. Fonts are under the SIL Open Font License, and the licence files are in the repository. The code is my own work, created with AI assistance and reviewed by me. No third-party code libraries are used.
+**Copyright.** All photos are mine. In version 2 my design brief asked for real book covers and drama posters; I did not use them, because covers and posters are copyrighted by publishers and studios. The shelf uses coloured CSS book spines, and the watchlist shows only titles and years (facts). Book covers are copyrighted, so I show book titles and authors with my own notes and draw the "covers" with CSS gradients. Fonts are under the SIL Open Font License, and the licence files are in the repository. The code is my own work, created with AI assistance and reviewed by me. No third-party code libraries are used.
 
 **False claims.** AI assistants tend to add impressive but untrue details: invented awards, projects or job titles. Every sentence on the site was checked against the facts I gave. Sections where I have little to show (projects, achievements) are kept short and honest instead of being filled with generated text.
 
