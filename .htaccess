@@ -21,7 +21,7 @@ RedirectMatch 404 ^/docs/
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  <FilesMatch "\.html$">
+  <FilesMatch "(\.html|media\.js)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-ulmZvlPgINvBfjduh+UxPIjPWdmLgSBk0nzF5nLB9BI='; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
