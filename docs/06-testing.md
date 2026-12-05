@@ -32,7 +32,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | TC-20 | M | NFR-05 | Security headers on host | DevTools → Network → `index.html` → Response Headers | `content-security-policy`, `x-content-type-options`, `x-frame-options` present (or recorded as a hosting limitation if InfinityFree strips them) | Content-Security-Policy and Permissions-Policy present on the host (InfinityFree keeps `mod_headers`). CSP proven active: it blocked the injected antivirus script. Found defect D-13: HTML sent with `Cache-Control: max-age=2592000` (30 days) | PASS (+ D-13) | screenshot Response Headers |
 | TC-21 | M | NFR-09 | Firefox / Edge | Open 3 pages, switch languages | Same look and behaviour as Chrome | | TODO | screenshot |
 | TC-22 | M | NFR-09, AC-12 | Real phone | Open the site on my phone (iOS Safari or Android Chrome); menu, language, gallery swipe | Works, no horizontal scroll, Kazakh letters correct | | TODO | phone screenshots |
-| TC-23 | M | AC-09 | Contact links on host | Click the email and Telegram links | Mail app opens with the address; Telegram opens @baisultanovaaa | | TODO | screenshot |
+| TC-23 | M | AC-09 | Contact links on host | Click the email and Telegram links | Mail app opens with the address; Telegram opens @baisultanovaaa | Email link opened a new message in my Gmail app addressed to a_baisultanova@kbtu.kz; Telegram link opened my own chat ("Saved Messages") — expected, because I tested from my own account | PASS | — |
 | TC-24 | U | US-01…US-07 | Test with another person | Follow `docs/07-user-test.md` | Tasks completed; problems recorded | | TODO | notes + screenshots |
 | TC-25 | M | NFR-05 | Secrets and account security | `git grep -nIE "password\|passwd\|secret\|api[_-]?key\|token"`; check GitHub 2FA | No secrets; 2FA on | `git grep`: only words in documentation, no values; 2FA enabled 2026-12-04 | PASS | screenshot of GitHub 2FA page |
 | TC-27 | A | AC-17, FR-14 | Theme switch | Click the theme button; open the next page | `data-theme="dark"`; kept on the next page; text contrast ≥ 4.5:1 in dark (calculated: 8.5 – 15:1) | As expected | PASS | `functional.py` output |
@@ -56,7 +56,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | AC-06 | FR-06 | TC-07 | PASS |
 | AC-07 | FR-07 | — | retired |
 | AC-08 | FR-08, FR-09 | TC-07 | PASS |
-| AC-09 | FR-10 | TC-23 | TODO |
+| AC-09 | FR-10 | TC-23 | PASS |
 | AC-10 | FR-11 | TC-09 | PASS |
 | AC-11 | FR-11, NFR-04 | TC-10 | PASS |
 | AC-12 | FR-13, NFR-01 | TC-11, TC-22 | PASS (TC-22 TODO) |
