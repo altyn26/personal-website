@@ -12,16 +12,16 @@
  */
 window.SITE_MEDIA = {
   books: {
-    b1: { file: "assets/images/books/b1-nezhno-k-sebe.webp", show: false, source: "" },
-    b2: { file: "assets/images/books/b2-bolshaya-chetvyorka.webp", show: false, source: "" },
-    b3: { file: "assets/images/books/b3-zhizn-vzaymy.webp", show: false, source: "" },
-    b4: { file: "assets/images/books/b4-taynoe-zhelanie.webp", show: false, source: "" }
+    b1: { file: "assets/images/books/b1-nezhno-k-sebe.webp", show: true, source: "secrets.tbank.ru" },
+    b2: { file: "assets/images/books/b2-bolshaya-chetvyorka.webp", show: true, source: "Лабиринт (labirint.ru)" },
+    b3: { file: "assets/images/books/b3-zhizn-vzaymy.webp", show: true, source: "homosapiens.lt" },
+    b4: { file: "assets/images/books/b4-taynoe-zhelanie.webp", show: true, source: "Эксмо (eksmo.ru)" }
   },
   posters: {
-    reply: { file: "assets/images/posters/reply-1988.webp", show: false, source: "" },
-    melon: { file: "assets/images/posters/twinkling-watermelon.webp", show: false, source: "" },
-    apo:   { file: "assets/images/posters/apothecary-diaries.webp", show: false, source: "" },
-    voice: { file: "assets/images/posters/a-silent-voice.webp", show: false, source: "" },
-    saka:  { file: "assets/images/posters/sakamoto-days.webp", show: false, source: "" }
+    reply: { file: "assets/images/posters/reply-1988.webp", show: true, source: "Кинопоиск" },
+    melon: { file: "assets/images/posters/twinkling-watermelon.webp", show: true, source: "Иви (ivi.ru)" },
+    apo:   { file: "assets/images/posters/apothecary-diaries.webp", show: true, source: "yummyani.me" },
+    voice: { file: "assets/images/posters/a-silent-voice.webp", show: true, source: "Википедия" },
+    saka:  { file: "assets/images/posters/sakamoto-days.webp", show: true, source: "Википедия" }
   }
 };
