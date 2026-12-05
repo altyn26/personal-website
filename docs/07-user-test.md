@@ -26,32 +26,35 @@ Do not show where things are. Write down what the person says and does.
 3. Was any text unclear or badly translated?
 4. What would you change first?
 
-## Record (fill in)
+## Record
 
 | Field | Value |
 |---|---|
-| Date | |
-| Participant (first name only, or "Participant A") | |
-| Device / browser | |
-| Language chosen | |
-| Tasks completed (out of 8) | |
-| Ease score (1–5) | |
+| Date | 2026-12-05, 21:04–21:30 (remote, via Telegram) |
+| Participant | Participant A — a friend who had not seen the site before |
+| Device / browser | Windows laptop, desktop browser (from her screenshot) |
+| Language chosen | Kazakh |
+| Tasks completed | 6 of 8 answered correctly; tasks 6 and 8 were not reported |
+| Ease score (1–5) | **5** — "everything is convenient and beautiful, easy to find everything" |
 
-| Task | Completed? | Time / notes | Problem seen |
+| Task | Completed? | Notes | Problem seen |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
+| 1 Who is the site about | Yes | "Altyngul" | — |
+| 2 Switch language | Yes | "OK" — chose Kazakh | — |
+| 3 School | Yes | "Ойыл қазақ орта мектебі" | — |
+| 4 Favourite book | Yes | «К себе нежно» (Нежно к себе) | — |
+| 5 Favourite song | Yes | "This Is the Life" | — |
+| 6 Open project code | Not reported | — | Unknown |
+| 7 Contact | Partly | She clicked the email address. Windows asked which app should open `mailto:`; Microsoft Edge only opened its own page, Outlook showed an error | **Visitors without a configured mail app cannot write via the link** |
+| 8 Back to home | Not reported | — | Unknown |
 
 **Problems found → what I changed:**
 
-| Problem | Severity | Change made (or why not) |
+| Problem | Severity | Change made |
 |---|---|---|
-| | | |
+| P-01: On a computer without a mail app, the email link (mailto) does nothing useful (Edge opens a page, Outlook errors). This was a known risk of design decision DD-02. | Medium | Added a **"Copy" button** next to the email address and a hint "If your mail app doesn't open, copy the address and write from any mailbox" in three languages (D-18). Automated test added. |
+| P-02: Task 7 asked to press the form button, but she clicked the address link first — the address card is the first thing on the page. | Low | Not changed: both ways are valid ways to contact me; the copy button now covers the link case. |
 
-Privacy: do not record the participant's full name or photos of their face. Ask before taking screenshots of their phone.
+Evidence: screenshot of the chat with her answers (name hidden), `report/img/e-usertest.jpg`.
+
+Privacy: the participant's name is not recorded; no photos of her.

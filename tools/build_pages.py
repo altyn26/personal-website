@@ -6,7 +6,7 @@ import json, re, html, hashlib, base64, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '9'  # asset version for cache busting (D-13); bump on every release
+V = '10'  # asset version for cache busting (D-13); bump on every release
 src = (ROOT / 'assets/js/i18n/en.js').read_text()
 EN = json.loads(src[src.index('= {') + 2: src.rindex('}') + 1])
 
@@ -65,6 +65,7 @@ ICONS = {
  'network': '<rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"/>',
  'users': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/>',
  'spark': '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ 'copy': '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
  'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
  'chart': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m4 8 6-4 6 6 5-4"/>',
 }
@@ -532,10 +533,11 @@ contact = f'''{hero("contact.title", "contact.lead", "contact.eyebrow")}
             {T("contact.card.t", "h2")}
             {T("contact.card.d", "p")}
             <ul class="contact-list">
-              <li><a href="mailto:{MAIL}">{ic("mail")}<span><small data-i18n="contact.email">{t("contact.email")}</small><strong>{MAIL}</strong></span></a></li>
+              <li class="with-copy"><a href="mailto:{MAIL}">{ic("mail")}<span><small data-i18n="contact.email">{t("contact.email")}</small><strong>{MAIL}</strong></span></a><button type="button" class="copy-btn" data-copy="{MAIL}" data-i18n="contact.copy">{t("contact.copy")}</button></li>
               <li><a href="{TG}" rel="noopener noreferrer" target="_blank">{ic("send")}<span><small data-i18n="contact.tg">{t("contact.tg")}</small><strong>@baisultanovaaa</strong></span></a></li>
               <li><a href="{GH}" rel="noopener noreferrer" target="_blank">{ic("code")}<span><small data-i18n="contact.gh">{t("contact.gh")}</small><strong>github.com/altyn26</strong></span></a></li>
             </ul>
+            {T("contact.copyHint", "p", "copy-hint")}
           </article>
           <section class="card privacy reveal" aria-labelledby="privacy-title">
             <h2 id="privacy-title" data-i18n="privacy.title">{t("privacy.title")}</h2>

@@ -584,3 +584,10 @@ a[data-plain]:hover { color: inherit; }
 .poster.has-cover::after { background: linear-gradient(180deg, rgba(20, 12, 24, 0) 78%, rgba(20, 12, 24, .7) 100%); }
 .poster.has-cover::before { display: none; }
 .poster .credit { top: auto; bottom: .45rem; left: .5rem; right: .5rem; background: none; padding: 0; font-size: .64rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: none; }
+/* v2.7: copy-email button on the contact card (user test TC-24) */
+.contact-list li.with-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .6rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+.contact-list li.with-copy a { border-top: 0; }
+.copy-btn { font: inherit; font-size: .82rem; font-weight: 600; color: var(--plum); background: var(--blush); border: 0; border-radius: 999px; padding: .45rem .9rem; cursor: pointer; min-height: 36px; }
+.copy-btn:hover { background: var(--on-plum); }
+.copy-btn.copied { background: #c9d8bf; color: #2f4a25; }
+.copy-hint { font-size: .85rem; margin: 1rem 0 0; color: #d9ccd3; }

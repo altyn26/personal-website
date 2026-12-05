@@ -94,3 +94,31 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* Copy-email button (TC-24 finding): helps visitors whose computer has no mail app set up. */
+(function () {
+  "use strict";
+  function init() {
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy");
+        function done() {
+          btn.textContent = window.I18n.t("contact.copied");
+          btn.classList.add("copied");
+          setTimeout(function () { btn.textContent = window.I18n.t("contact.copy"); btn.classList.remove("copied"); }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { window.prompt("", text); });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { /* user can still select the address */ }
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

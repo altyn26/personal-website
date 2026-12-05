@@ -6,7 +6,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 
 ## 1. Test cases
 
-Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life page and optional-image tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 287 keys × 3 languages, consistent.
+Automated suite after iteration 2c: **34 / 34** (gallery tests retired; Life page, optional-image and copy-button tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 287 keys × 3 languages, consistent.
 
 | Test ID | Type | AC / NFR | What is tested | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | TC-21 | M | NFR-09 | Firefox / Edge | Open 3 pages, switch languages | Same look and behaviour as Chrome | Microsoft Edge (Windows): same layout and behaviour; language choice kept | PASS | screenshot Edge |
 | TC-22 | M | NFR-09, AC-12 | Real phone | Open the site on my phone (iOS Safari or Android Chrome); menu, language, gallery swipe | Works, no horizontal scroll, Kazakh letters correct | iPhone, Telegram in-app browser (WebKit): Kazakh letters correct, menu opens, language switch works, no horizontal scroll; gallery opened (v1) | PASS | iPhone screenshots |
 | TC-23 | M | AC-09 | Contact links on host | Click the email and Telegram links | Mail app opens with the address; Telegram opens @baisultanovaaa | Email link opened a new message in my Gmail app addressed to a_baisultanova@kbtu.kz; Telegram link opened my own chat ("Saved Messages") — expected, because I tested from my own account | PASS | — |
-| TC-24 | U | US-01…US-07 | Test with another person | Follow `docs/07-user-test.md` | Tasks completed; problems recorded | | TODO | notes + screenshots |
+| TC-24 | U | US-01…US-07 | Test with another person | Follow `docs/07-user-test.md` | Tasks completed; problems recorded | Participant A (Windows, Kazakh): 6 of 8 tasks answered correctly, 2 not reported; ease 5/5; found P-01 (mailto without a mail app) | PASS (with finding D-18) | chat screenshot |
 | TC-25 | M | NFR-05 | Secrets and account security | `git grep -nIE "password\|passwd\|secret\|api[_-]?key\|token"`; check GitHub 2FA | No secrets; 2FA on | `git grep`: only words in documentation, no values; 2FA enabled 2026-12-04 | PASS | screenshot of GitHub 2FA page |
 | TC-27 | A | AC-17, FR-14 | Theme switch | Click the theme button; open the next page | `data-theme="dark"`; kept on the next page; text contrast ≥ 4.5:1 in dark (calculated: 8.5 – 15:1) | As expected | PASS | `functional.py` output |
 | TC-28 *(retired in 2c)* | A | AC-18, FR-15 | Gallery filter | Click "Nature", open a photo, press → | Only nature photos visible; lightbox stays inside them | As expected | PASS | `functional.py` output |
@@ -82,6 +82,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | D-15 | Screenshot review (v2) | Kazakh greeting broke before the dash on phones ("Сәлем, мен / — Алтынгүл") | Non-breaking space before the dash | `92c4e2d` |
 | D-16 | TC-33 (automated) | `ui.js` ran before `media.js`, so the image settings were not read: deferred scripts run when `readyState` is already "interactive" | Page scripts like `media.js` now load before `ui.js` | `74a2152` |
 | D-17 | Owner on the live site | After editing `media.js` on the host, Chrome kept showing the old file (no covers): JavaScript is cached for 7 days and the `?v=` version did not change | `.htaccess`: `media.js` is sent with `no-cache`, like HTML | `1497c46` |
+| D-18 | User test TC-24 | Without a configured mail app the email link opens nothing useful (Edge page / Outlook error) | "Copy" button + hint next to the address; test added | d18 commit |
 | D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | `488fcbd` |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 
