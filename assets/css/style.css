@@ -576,3 +576,11 @@ a[data-plain]:hover { color: inherit; }
 .poster.has-cover::before { border-color: #fff; }
 .poster .credit { position: absolute; top: .6rem; left: .6rem; right: .6rem; font-size: .62rem; letter-spacing: .02em; text-transform: none; color: #fff; background: rgba(20, 12, 24, .6); padding: .15rem .45rem; border-radius: 6px; width: fit-content; max-width: calc(100% - 1.2rem); opacity: .9; }
 [data-book="src"]:empty { display: none; }
+/* v2.6: posters with an image — the poster shows its own title, so our text is hidden
+   visually (kept for screen readers) and the source moves to a small line at the bottom. */
+.poster.has-cover > small:not(.credit), .poster.has-cover > strong, .poster.has-cover > span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.poster.has-cover::after { background: linear-gradient(180deg, rgba(20, 12, 24, 0) 78%, rgba(20, 12, 24, .7) 100%); }
+.poster.has-cover::before { display: none; }
+.poster .credit { top: auto; bottom: .45rem; left: .5rem; right: .5rem; background: none; padding: 0; font-size: .64rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: none; }
