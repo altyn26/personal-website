@@ -492,7 +492,7 @@ a[data-plain]:hover { color: inherit; }
 @media (max-width: 960px) { .t-stories { grid-row: span 1; grid-column: span 2; } }
 @media (max-width: 600px) { .t-stories { grid-column: span 1; } }
 
-/* v2.2: Life page — hero drawing, watchlist posters, Senate collage, illustrated moments */
+/* v2.2: Life page — hero drawing, watchlist posters, Senate collage */
 .draw { fill: none; stroke: var(--rose); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .life-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: center; }
 .life-art { margin: 0; justify-self: end; width: min(100%, 420px); text-align: right; }
@@ -528,12 +528,6 @@ a[data-plain]:hover { color: inherit; }
 .collage figure:hover img { transform: scale(1.05); }
 .collage figcaption { position: absolute; left: .6rem; bottom: .6rem; right: .6rem; font-size: .78rem; font-weight: 500; color: #fff; background: rgba(29, 23, 34, .62); padding: .3rem .6rem; border-radius: 999px; width: fit-content; max-width: calc(100% - 1.2rem); }
 .collage .c1 { grid-row: span 2; }
-.moment { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.6rem 1.2rem; text-align: center; }
-.moment svg { width: 100%; max-width: 240px; height: auto; margin: 0 auto .8rem; display: block; }
-.moment.m-1 { background: color-mix(in srgb, var(--sage) 22%, var(--surface)); }
-.moment.m-2 { background: color-mix(in srgb, var(--blush) 40%, var(--surface)); }
-.moment.m-3 { background: color-mix(in srgb, var(--rose) 14%, var(--surface)); }
-.moment figcaption { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.4rem; }
 .t-stories, .t-walks { grid-row: span 1; }
 @media (max-width: 1100px) { .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 960px) {
@@ -559,3 +553,7 @@ a[data-plain]:hover { color: inherit; }
 @media (max-width: 960px) { .t-music { grid-column: span 2; grid-row: span 1; } .t-pages, .t-stories { grid-column: span 1; } .t-walks { grid-column: span 2; } }
 @media (max-width: 600px) { .t-music, .t-pages, .t-stories, .t-walks { grid-column: span 1; } }
 .tile .text-link { margin-top: .8rem; }
+/* v2.4: Senate collage with four photos in a 2×2 grid */
+.collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 260px); }
+.collage .c1 { grid-row: span 1; grid-column: span 1; }
+@media (max-width: 600px) { .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 200px); } }

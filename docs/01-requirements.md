@@ -97,7 +97,7 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 **US-04. Get to know her interests.** As a classmate, I want to see her hobbies, books, Senate activity and photos, so that I know what we might have in common. (FR-06, FR-07)
 - AC-06. Given I open Life, when I scroll, then I see the hobbies, the book cards, the Student Senate block and the gallery.
 - AC-07. *(retired with FR-07; replaced by AC-21)*
-- AC-21. Given Life, when I scroll, then I see the music card with three songs, the watchlist, the Senate block with captioned photos and three "Life in details" illustrations without personal photos.
+- AC-21. Given Life, when I scroll, then I see the music card with three songs, the watchlist, and the Senate block with four captioned event photos.
 
 **US-05. See skills and plans.** As a recruiter or admission committee member, I want to see her skills and plans, so that I can judge whether she fits. (FR-08, FR-09)
 - AC-08. Given I open Projects & plans, when I read it, then I see the website project with a working GitHub link, a list of skills and her future plans.
@@ -162,7 +162,7 @@ Changes after each teacher supervision checkpoint (fill in with the real feedbac
 
 Changes in iteration 2 (from my design brief, 2026-12-05): the first version was correct but looked generic (many identical white cards, pink shadows, gradients and emoji). I wrote a brief: one editorial visual system (cream / plum / rose / blush / sage), real photos and screenshots instead of icon cards, a new motto, case studies for projects (adding my team project Student Marketplace), a roadmap for plans, dark mode and gallery filters. Existing code, pages, three languages and tests were kept (no restart from zero).
 
-Iteration 2c (2026-12-05, my second review): Life page header with a line drawing and "Collect moments, not things"; music card with three favourite songs; Education "My next chapter" rewritten in my words (data analytics in business); "Master's degree" without "abroad"; the personal photo gallery replaced by "Life in details" illustrations (personal photos there felt strange); Senate block made visual with my event photos and two highlights (Digital Week, freshers' initiation). Gallery filters and lightbox code removed (no longer used).
+Iteration 2c (2026-12-05, my second review): Life page header with a line drawing and "Collect moments, not things"; music card with three favourite songs; Education "My next chapter" rewritten in my words (data analytics in business); "Master's degree" without "abroad"; the personal photo gallery removed (personal photos there felt strange; a short-lived illustrated "Life in details" block was also removed); Senate block made visual with my event photos and two highlights (Digital Week, freshers' initiation). Gallery filters and lightbox code removed (no longer used).
 
 Changes after reviewing version 2 on the live site (2026-12-05): removed the "Closer to nature" sticker and the small round photo from the hero; new photo for the Education block; Contact block without a photo; removed the course start date; drama/anime titles kept in their original Russian form in the Kazakh version; removed the "Becoming a better version of myself" tile; removed the word "Explorer" from the tagline.
 

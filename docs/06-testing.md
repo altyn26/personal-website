@@ -6,7 +6,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 
 ## 1. Test cases
 
-Automated suite after iteration 2c: **28 / 28** (gallery tests retired, Life page tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
+Automated suite after iteration 2c: **27 / 27** (gallery tests retired, Life page tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
 
 | Test ID | Type | AC / NFR | What is tested | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Automated suite after iteration 2c: **28 / 28** (gallery tests retired, Life pag
 | TC-29 | A | AC-19, FR-16 | Book dialog | Click the 2nd book; press Esc | Dialog opens with author and genre; Esc closes it | As expected | PASS | `functional.py` output |
 | TC-30 | A | AC-20, FR-17 | Case studies and course cards | Open a case study and a course card | Solution and contribution visible; card expands | As expected | PASS | `functional.py` output |
 | TC-31 | A | NFR-03, NFR-06 | Lighthouse after redesign (v2) | Lighthouse mobile, kk: Home, Life, Projects | Accessibility ≥ 95, Performance ≥ 85 | Accessibility 100 / 100 / 100 (after fixing heading order on Life, D-14); Performance 85 / 85 / 93 | PASS | `evidence/lighthouse/v2-*.html` |
-| TC-32 | A | AC-21 | Life page content (2c) | Open Life | 5 posters; Senate collage with 5 captioned photos; 3 illustrations and no personal photos in "Life in details" | As expected | PASS | `functional.py` output |
+| TC-32 | A | AC-21 | Life page content (2c) | Open Life | 5 posters; Senate collage with 4 captioned photos | As expected | PASS | `functional.py` output |
 | TC-26 | M | Reliability | Source backup | Repository on GitHub, release tag | Latest commit on GitHub equals the deployed files | | TODO | GitHub screenshot |
 
 ## 2. Traceability (acceptance criteria → tests)

@@ -6,7 +6,7 @@ import json, re, html, hashlib, base64, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '5'  # asset version for cache busting (D-13); bump on every release
+V = '6'  # asset version for cache busting (D-13); bump on every release
 src = (ROOT / 'assets/js/i18n/en.js').read_text()
 EN = json.loads(src[src.index('= {') + 2: src.rindex('}') + 1])
 
@@ -350,14 +350,8 @@ books_html = '\n'.join(f'''          <button type="button" class="book book-{i} 
 
 senate_k = ''.join(f'<li data-i18n="senate.k{i}">{t(f"senate.k{i}")}</li>' for i in range(1, 5))
 
-collage_items = [('senate-digital', 'digital', 'c1'), ('senate-arena', 'arena', 'c2'), ('senate-flag', 'flag', 'c3'), ('senate-mirror', 'mirror', 'c4'), ('senate-volunteer', 'volunteer', 'c5')]
+collage_items = [('senate-digital', 'digital', 'c1'), ('senate-arena', 'arena', 'c2'), ('senate-mirror', 'volunteer', 'c3'), ('senate-flag', 'flag', 'c4')]
 collage = '\n'.join(f'''          <figure class="{c} reveal">{I(img, key=f"sp.{k}.a")}<figcaption data-i18n="sp.{k}">{t(f"sp.{k}")}</figcaption></figure>''' for img, k, c in collage_items)
-ART = {
- 'm1': '<circle cx="150" cy="44" r="14"/><path d="M8 140 52 70l22 30 16-20 30 40 28-48 40 68"/><path d="M30 140v-16l-8 0 8-12-6 0 6-10 6 10-6 0 8 12-8 0M176 140v-14l-7 0 7-11-5 0 5-9 5 9-5 0 7 11-7 0"/><path d="M4 150c50-8 110 8 192-2"/>',
- 'm2': '<path d="M36 128h128"/><path d="M58 128c0-10 18-14 42-8 24-6 42-2 42 8"/><path d="M100 120V96M58 120c0-10 18-14 42-8 24-6 42-2 42 8V96c0-10-18-14-42-8-24-6-42-2-42 8Z"/><path d="M150 128V58l-22-10"/><path d="M118 44l22-8 6 18-22 8Z"/><path d="M40 128v-22h18v22M43 106c0-6 12-6 12 0"/><path d="M58 112c6 0 8 8 0 8"/>',
- 'm3': '<circle cx="100" cy="74" r="26"/><path d="M8 140h184"/><path d="M14 140v-30h16v30M30 140V96h20v44M50 140v-24h14v24M70 140V86h18v54M88 140v-36h22v36M110 140V92h16v48M126 140v-26h18v26M144 140V102h20v38M164 140v-22h22v22"/><path d="M40 46c4-4 8-4 12 0 4-4 8-4 12 0M140 36c3-3 6-3 9 0 3-3 6-3 9 0"/>',
-}
-moments_html = '\n'.join(f'''          <figure class="moment m-{i} reveal"><svg viewBox="0 0 200 160" class="draw" aria-hidden="true">{ART[f"m{i}"]}</svg><figcaption data-i18n="moments.m{i}">{t(f"moments.m{i}")}</figcaption></figure>''' for i in (1, 2, 3))
 
 LIFE_HERO = f'''    <section class="page-hero life-hero">
       <div class="container life-hero-grid">
@@ -432,15 +426,6 @@ life = f'''{LIFE_HERO}
         </div>
         <div class="collage">
 {collage}
-        </div>
-      </div>
-    </section>
-
-    <section class="section pt-0" aria-labelledby="moments-title">
-      <div class="container">
-{head("moments.eyebrow", "moments.title", "moments.lead", "moments-title")}
-        <div class="grid grid-3 moments">
-{moments_html}
         </div>
       </div>
     </section>'''

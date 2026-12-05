@@ -33,8 +33,7 @@ with sync_playwright() as p:
     # life page (v2.2)
     pg.goto(B+"life.html")
     ok("watchlist shows 5 posters", pg.locator(".poster").count()==5)
-    ok("Senate collage has 5 captioned photos", pg.locator(".collage figure figcaption").count()==5)
-    ok("little moments: 3 illustrations, no personal photos", pg.locator(".moment svg").count()==3 and pg.locator(".moments img").count()==0)
+    ok("Senate collage has 4 captioned photos", pg.locator(".collage figure figcaption").count()==4)
     # mobile menu
     m=b.new_page(viewport={"width":360,"height":700}); m.goto(B+"index.html")
     ok("menu hidden on mobile", not m.is_visible("#site-nav"))
