@@ -3,29 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Altyngul Baisultanova — Personal website</title>
-  <meta name="description" content="Personal website of Altyngul Baisultanova, a third-year Information Systems student at KBTU.">
+  <title>Altyngul Baisultanova — Portfolio</title>
+  <meta name="description" content="Altyngul Baisultanova: Information Systems student at KBTU. Studies, projects and life in one personal portfolio.">
   <meta name="author" content="Altyngul Baisultanova">
-  <meta name="theme-color" content="#fff8f3">
+  <meta name="theme-color" content="#f8f3ec">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/nunito-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=2">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="assets/js/i18n/kk.js?v=2" defer></script>
-  <script src="assets/js/i18n/ru.js?v=2" defer></script>
-  <script src="assets/js/i18n/en.js?v=2" defer></script>
-  <script src="assets/js/i18n.js?v=2" defer></script>
-  <script src="assets/js/ui.js?v=2" defer></script>
+  <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("site-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="assets/js/i18n/kk.js?v=3" defer></script>
+  <script src="assets/js/i18n/ru.js?v=3" defer></script>
+  <script src="assets/js/i18n/en.js?v=3" defer></script>
+  <script src="assets/js/i18n.js?v=3" defer></script>
+  <script src="assets/js/ui.js?v=3" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span data-i18n="ui.brand">Altyngul</span></a>
+      <a class="brand" href="index.html"><span class="brand-name">altyngul<b>.</b></span><span class="brand-sub" data-i18n="ui.brandSub">Portfolio / 2026</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="burger" aria-hidden="true"><span></span></span><span data-i18n="ui.menu">Menu</span>
+        <span class="burger" aria-hidden="true"></span><span data-i18n="ui.menu">Menu</span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:ui.navLabel">
         <ul>
@@ -36,96 +37,133 @@
           <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:ui.lang">
-        <button type="button" data-set-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
-        <button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">РУС</button>
-        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">ENG</button>
+      <div class="tools">
+        <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:ui.lang">
+          <button type="button" data-set-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+          <button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="true">ENG</button>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" data-i18n-attr="aria-label:ui.theme"><svg class="icon sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero">
-      <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="container hero-grid">
         <div>
-          <h1><span data-i18n="home.hello">Hi, I&#x27;m Altyngul</span> <span class="wave" aria-hidden="true">👋</span></h1>
-          <p class="role" data-i18n="home.role">Information Systems student at KBTU</p>
-          <p class="lead" data-i18n="home.lead">I&#x27;m a third-year student at the School of Information Technology and Engineering. I love books, mountains and music, and I&#x27;m learning how technology and business processes work together.</p>
+          <h1><span data-i18n="home.hello">Hello, I&#x27;m</span> <em data-i18n="home.name">Altyngul.</em></h1>
+          <p class="tagline" data-i18n="home.tagline">Student. Explorer. Future IT professional.</p>
+          <p class="lead" data-i18n="home.lead">Third-year Information Systems student at KBTU. I&#x27;m interested in technology, business processes and data — and I love books, mountains and music.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="education.html"><span data-i18n="home.cta1">My education</span><span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="contact.html"><span data-i18n="home.cta2">Say hello</span><span aria-hidden="true">💌</span></a>
+            <a class="btn btn-primary" href="#about"><span data-i18n="home.btn.about">About me</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-outline" href="projects.html" data-i18n="home.btn.work">Explore my work</a>
+            <a class="btn btn-outline" href="life.html" data-i18n="home.btn.world">Explore my world</a>
           </div>
-          <ul class="chips">
-            <li class="chip"><span aria-hidden="true">🏛️</span><span data-i18n="home.fact1">KBTU · SITE</span></li>
-            <li class="chip"><span aria-hidden="true">📚</span><span data-i18n="home.fact2">3rd year</span></li>
-            <li class="chip"><span aria-hidden="true">📍</span><span data-i18n="home.fact3">From Uil, Aktobe Region</span></li>
-          </ul>
         </div>
-        <div class="photo-frame">
-          <img src="assets/img/hero.webp" width="588" height="760" alt="Altyngul sitting on a bench in front of a university building, smiling" data-i18n-attr="alt:photo.hero" fetchpriority="high">
-          <span class="sticker s1" aria-hidden="true">📖 <span data-i18n="hobby.reading.t">Reading</span></span>
-          <span class="sticker s2" aria-hidden="true">🏔️ <span data-i18n="hobby.mountains.t">Mountains &amp; nature</span></span>
+        <figure class="hero-figure">
+          <img class="main" src="assets/img/hero.webp" width="588" height="760" alt="Altyngul sitting on a bench in front of a university building, smiling" data-i18n-attr="alt:photo.hero" fetchpriority="high">
+          <img class="accent" src="assets/img/mountains.webp" width="1100" height="825" alt="Altyngul standing in the mountains on an autumn day" data-i18n-attr="alt:photo.mountains" loading="lazy" decoding="async">
+          <figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m3 19 6.5-11 4 6.5 2.5-3.5L21 19H3Z"/><path d="m8 10.5 1.5 1.5 1.5-1.5"/></svg><span data-i18n="home.photoTag">Closer to nature</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="learning">
+        <strong data-i18n="home.learning">Currently learning</strong>
+        <ul class="pill-row">
+          <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span data-i18n="home.learn.da">Data Analytics</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span data-i18n="home.learn.sql">SQL</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span data-i18n="home.learn.py">Python</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container intro-grid">
+        <div><p class="eyebrow" data-i18n="home.about.eyebrow">About me</p><h2 id="about-title" data-i18n="home.about.title">A little introduction</h2></div>
+        <div class="intro-text reveal">
+          <p data-i18n="home.about.p1">I&#x27;m Altyngul, a third-year student at the School of Information Technology and Engineering at KBTU. I study Information Systems — how organisations, processes and technology work together.</p>
+          <p data-i18n="home.about.p2">I come from Oiyl in Aktobe Region. Outside of classes I read, walk a lot, go to the mountains when I can and help organise events in the SITE Student Senate.</p>
+          <div class="facts">
+            <div class="fact"><small data-i18n="home.fact.uni.l">University</small><span data-i18n="home.fact.uni.v">KBTU · SITE</span></div>
+            <div class="fact"><small data-i18n="home.fact.major.l">Major</small><span data-i18n="home.fact.major.v">Information Systems</span></div>
+            <div class="fact"><small data-i18n="home.fact.year.l">Year</small><span data-i18n="home.fact.year.v">3rd year, bachelor&#x27;s</span></div>
+            <div class="fact"><small data-i18n="home.fact.from.l">From</small><span data-i18n="home.fact.from.v">Aktobe Region</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="explore-title">
+    <section class="section pt-0" aria-labelledby="explore-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="explore-title" data-i18n="home.explore">Explore</h2>
+          <div><p class="eyebrow" data-i18n="home.explore.eyebrow">Explore</p><h2 id="explore-title" data-i18n="home.explore.title">Four ways to know me</h2></div>
+          <p data-i18n="home.explore.lead">Studies, work, life and a way to say hello — each page tells a different part of the story.</p>
         </div>
-        <div class="grid grid-4">
-          <a class="card link-card reveal tint-1" href="education.html">
-            <span class="icon" aria-hidden="true">🎓</span>
-            <span class="go" aria-hidden="true">→</span>
-            <h3 data-i18n="home.card.edu.t">Education</h3>
-            <p data-i18n="home.card.edu.d">KBTU, my major and the courses I&#x27;ve completed.</p>
+        <div class="feature-grid">
+          <a class="card feature lift reveal wide" href="education.html">
+            <div class="feature-img"><img src="assets/img/reading.webp" width="828" height="1024" alt="Altyngul with braided hair sitting next to a library bookshelf" data-i18n-attr="alt:photo.reading" loading="lazy" decoding="async"></div>
+            <div class="feature-body">
+              <div><small data-i18n="home.f.edu.s">My journey</small><h3 data-i18n="home.f.edu.t">Education &amp; learning</h3></div>
+              <span class="arrow-circle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
           </a>
-          <a class="card link-card reveal tint-2" href="life.html">
-            <span class="icon" aria-hidden="true">🏔️</span>
-            <span class="go" aria-hidden="true">→</span>
-            <h3 data-i18n="home.card.life.t">Life &amp; interests</h3>
-            <p data-i18n="home.card.life.d">Books, music, mountains and Student Senate events.</p>
+          <a class="card feature lift reveal narrow contain" href="projects.html">
+            <div class="feature-img"><img src="assets/img/proj-marketplace.webp" width="900" height="655" alt="Screenshot of the Student Marketplace statistics page with numbers of students, listings and categories" data-i18n-attr="alt:proj.mk.img" loading="lazy" decoding="async"></div>
+            <div class="feature-body">
+              <div><small data-i18n="home.f.work.s">Selected work</small><h3 data-i18n="home.f.work.t">My projects</h3></div>
+              <span class="arrow-circle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
           </a>
-          <a class="card link-card reveal tint-3" href="projects.html">
-            <span class="icon" aria-hidden="true">🚀</span>
-            <span class="go" aria-hidden="true">→</span>
-            <h3 data-i18n="home.card.proj.t">Projects &amp; plans</h3>
-            <p data-i18n="home.card.proj.d">The skills I&#x27;m building and where I&#x27;m heading next.</p>
+          <a class="card feature lift reveal narrow" href="life.html">
+            <div class="feature-img"><img src="assets/img/mountains.webp" width="1100" height="825" alt="Altyngul standing in the mountains on an autumn day" data-i18n-attr="alt:photo.mountains" loading="lazy" decoding="async"></div>
+            <div class="feature-body">
+              <div><small data-i18n="home.f.life.s">Beyond the screen</small><h3 data-i18n="home.f.life.t">Life outside IT</h3></div>
+              <span class="arrow-circle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
           </a>
-          <a class="card link-card reveal tint-4" href="contact.html">
-            <span class="icon" aria-hidden="true">💌</span>
-            <span class="go" aria-hidden="true">→</span>
-            <h3 data-i18n="home.card.contact.t">Contact</h3>
-            <p data-i18n="home.card.contact.d">The easiest ways to reach me.</p>
+          <a class="card feature lift reveal wide" href="contact.html">
+            <div class="feature-img"><img src="assets/img/cafe.webp" width="739" height="1100" alt="Altyngul with a cup of tea in a pink café" data-i18n-attr="alt:photo.cafe" loading="lazy" decoding="async"></div>
+            <div class="feature-body">
+              <div><small data-i18n="home.f.contact.s">Get in touch</small><h3 data-i18n="home.f.contact.t">Let&#x27;s connect</h3></div>
+              <span class="arrow-circle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section pt-0">
+    <section class="section pt-0" aria-label="Words I live by" data-i18n-attr="aria-label:motto.label">
       <div class="container">
-        <figure class="quote-band reveal">
-          <blockquote><p data-i18n="home.quote">Every book leaves a little piece of itself with me.</p></blockquote>
-          <figcaption data-i18n="home.quoteBy">— my motto</figcaption>
+        <figure class="motto reveal">
+          <p class="eyebrow" data-i18n="motto.label">Words I live by</p>
+          <blockquote><p data-i18n="motto.text">Don&#x27;t turn your life into a performance for a bored audience.</p></blockquote>
+          <figcaption data-i18n="motto.by">A personal philosophy</figcaption>
         </figure>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div>
-        <p data-i18n="footer.copy">© 2026 Altyngul Baisultanova. The photos are personal — please don&#x27;t reuse them.</p>
-        <p data-i18n="footer.made">Built with AI assistance as a KBTU Software Engineering project (TSIS #01).</p>
+        <a class="brand" href="index.html"><span class="brand-name">altyngul<b>.</b></span><span class="brand-sub" data-i18n="ui.brandSub">Portfolio / 2026</span></a>
+        <p data-i18n="footer.about">A personal portfolio of an Information Systems student at KBTU.</p>
+        <p data-i18n="footer.made">Made as a Software Engineering project (TSIS #01) with AI assistance; every text and decision reviewed by me.</p>
       </div>
-      <ul class="footer-links">
-        <li><a href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank">GitHub</a></li>
-        <li><a href="https://t.me/baisultanovaaa" rel="noopener noreferrer" target="_blank">Telegram</a></li>
-        <li><a href="#main" data-i18n="ui.top">Back to top</a></li>
-      </ul>
+      <div>
+        <p class="eyebrow" data-i18n="footer.elsewhere">Elsewhere</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/altyn26" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg> GitHub</a></li>
+          <li><a href="https://t.me/baisultanovaaa" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/><path d="m10 13 4-4"/></svg> Telegram</a></li>
+          <li><a href="mailto:a_baisultanova@kbtu.kz"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Email</a></li>
+        </ul>
+      </div>
+      <p data-i18n="footer.copy">© 2026 Altyngul Baisultanova. The photos are personal — please don&#x27;t reuse them.</p>
     </div>
   </footer>
+  <button class="icon-btn to-top" type="button" aria-label="Back to top" data-i18n-attr="aria-label:ui.top"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </body>
 </html>
