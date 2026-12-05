@@ -6,7 +6,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 
 ## 1. Test cases
 
-Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life page and optional-image tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
+Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life page and optional-image tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 287 keys × 3 languages, consistent.
 
 | Test ID | Type | AC / NFR | What is tested | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -14,9 +14,9 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | TC-02 | A | AC-02 | Language switch | Click РУС on Home | `html lang="ru"`, Russian title, `aria-pressed="true"` on РУС | As expected | PASS | `functional.py` output |
 | TC-03 | A | AC-03 | Language remembered | Choose РУС, open Education | Education opens in Russian | As expected | PASS | `functional.py` output |
 | TC-04 | A | FR-03 | `?lang=` parameter and browser default | Open `?lang=en`; open with browser locale kk-KZ and en-US | `?lang` wins; kk browser → kk; en browser → en | As expected | PASS | `functional.py` output |
-| TC-05 | A | AC-04, NFR-08 | Kazakh letters in site font | On every Kazakh page run `document.fonts.check('16px Nunito','ӘҒҚҢӨҰҮҺІ')` | true | true on all 6 pages | PASS | `shoot.py` output |
-| TC-06 | A | NFR-07, NFR-08 | Translation completeness | `node tools/check_i18n.js` | Same 194 keys in kk/ru/en, all HTML keys exist, English fallback = en.js | OK | PASS | console output |
-| TC-07 | A | AC-05, AC-06, AC-08 | Required content present | Open Education, Life, Projects in 3 languages | KBTU, SITE, IS, 3rd year, school, 6 courses; hobbies, 4 books, Senate, gallery; 3 projects, skills, plans | Present; screenshots reviewed | PASS | `shots/desktop-*-*.png` |
+| TC-05 | A | AC-04, NFR-08 | Kazakh letters in site font | On every Kazakh page run `document.fonts.check()` for Golos Text and Cormorant Garamond with 'ӘҒҚҢӨҰҮҺІ' (v1: Nunito) | true where Kazakh letters are used | true on the 5 main pages (on the 404 page the Kazakh-only subset is not downloaded because its text has no such letters — expected with `unicode-range`) | PASS | `shoot.py` output |
+| TC-06 | A | NFR-07, NFR-08 | Translation completeness | `node tools/check_i18n.js` | Same keys in kk/ru/en (v1: 194, final: 287), all HTML keys exist, English fallback = en.js | OK |  PASS | console output |
+| TC-07 | A | AC-05, AC-06, AC-08 | Required content present | Open Education, Life, Projects in 3 languages | KBTU, SITE, IS, 3rd year, school, 6 courses; hobbies, music, 4 books, watchlist, Senate; 4 projects, skills, roadmap (final version) | Present; screenshots reviewed | PASS | `shots/desktop-*-*.png` |
 | TC-08 *(retired in 2c)* | A | AC-07 | Gallery keyboard control | Focus first photo, Enter, →, Esc | Opens; next photo; closes; focus returns to the photo | As expected | PASS | `functional.py` output |
 | TC-09 | A | AC-10 | Form validation | Submit empty form; enter `bad@`; switch language | 3 errors, focus on first invalid field; errors re-translated | As expected | PASS | `functional.py` output |
 | TC-10 | A | AC-11, NFR-04 | Valid form | Fill valid data, submit | Success message, `mailto:` opened, no request to the server | As expected | PASS | `functional.py` output |
@@ -30,8 +30,8 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | TC-18 | M | AC-15, FR-12 | 404 on host | Open `https://altyngul.freedev.app/abc` | Custom 404 page in the chosen language | Custom page in Russian | PASS | screenshot 404 |
 | TC-19 | M | NFR-04 | Only own-domain requests | Deployed site → DevTools → Network → reload Home | Every request goes to `altyngul.freedev.app` | 25 of 26 requests go to the site. The only other one is `gc.kis.v2.scr.kaspersky-labs.com/main.js`, injected into every page by the Kaspersky antivirus on my laptop; it is **blocked by the site's CSP** (red in DevTools). The site itself makes no third-party requests | PASS | screenshots: Network list, Kaspersky request |
 | TC-20 | M | NFR-05 | Security headers on host | DevTools → Network → `index.html` → Response Headers | `content-security-policy`, `x-content-type-options`, `x-frame-options` present (or recorded as a hosting limitation if InfinityFree strips them) | Content-Security-Policy and Permissions-Policy present on the host (InfinityFree keeps `mod_headers`). CSP proven active: it blocked the injected antivirus script. Found defect D-13: HTML sent with `Cache-Control: max-age=2592000` (30 days) | PASS (+ D-13) | screenshot Response Headers |
-| TC-21 | M | NFR-09 | Firefox / Edge | Open 3 pages, switch languages | Same look and behaviour as Chrome | | TODO | screenshot |
-| TC-22 | M | NFR-09, AC-12 | Real phone | Open the site on my phone (iOS Safari or Android Chrome); menu, language, gallery swipe | Works, no horizontal scroll, Kazakh letters correct | | TODO | phone screenshots |
+| TC-21 | M | NFR-09 | Firefox / Edge | Open 3 pages, switch languages | Same look and behaviour as Chrome | Microsoft Edge (Windows): same layout and behaviour; language choice kept | PASS | screenshot Edge |
+| TC-22 | M | NFR-09, AC-12 | Real phone | Open the site on my phone (iOS Safari or Android Chrome); menu, language, gallery swipe | Works, no horizontal scroll, Kazakh letters correct | iPhone, Telegram in-app browser (WebKit): Kazakh letters correct, menu opens, language switch works, no horizontal scroll; gallery opened (v1) | PASS | iPhone screenshots |
 | TC-23 | M | AC-09 | Contact links on host | Click the email and Telegram links | Mail app opens with the address; Telegram opens @baisultanovaaa | Email link opened a new message in my Gmail app addressed to a_baisultanova@kbtu.kz; Telegram link opened my own chat ("Saved Messages") — expected, because I tested from my own account | PASS | — |
 | TC-24 | U | US-01…US-07 | Test with another person | Follow `docs/07-user-test.md` | Tasks completed; problems recorded | | TODO | notes + screenshots |
 | TC-25 | M | NFR-05 | Secrets and account security | `git grep -nIE "password\|passwd\|secret\|api[_-]?key\|token"`; check GitHub 2FA | No secrets; 2FA on | `git grep`: only words in documentation, no values; 2FA enabled 2026-12-04 | PASS | screenshot of GitHub 2FA page |
@@ -42,7 +42,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | TC-31 | A | NFR-03, NFR-06 | Lighthouse after redesign (v2) | Lighthouse mobile, kk: Home, Life, Projects | Accessibility ≥ 95, Performance ≥ 85 | Accessibility 100 / 100 / 100 (after fixing heading order on Life, D-14); Performance 85 / 85 / 93 | PASS | `evidence/lighthouse/v2-*.html` |
 | TC-32 | A | AC-21 | Life page content (2c) | Open Life | 5 posters; Senate collage with 4 captioned photos | As expected | PASS | `functional.py` output |
 | TC-33 | A | DD-07 | Optional cover/poster images | Test config (stand-in images from the site) via a mocked `media.js`: one book with image, one with a missing file, one switched off; one poster with image | Image shown with `object-fit: cover`; missing file → CSS cover; off → CSS cover; dialog shows "Image source: …"; poster credit re-translated to Kazakh | As expected | PASS | `functional.py` output |
-| TC-26 | M | Reliability | Source backup | Repository on GitHub, release tag | Latest commit on GitHub equals the deployed files | | TODO | GitHub screenshot |
+| TC-26 | M | Reliability | Source backup | Repository on GitHub, release tag | Latest commit on GitHub equals the deployed files | GitHub and my working copy at the same commit after each update (checked by hash: `6d259c6`, `6679d32`, `f59f949`); tag `v1.0` set at submission | PASS | GitHub screenshots |
 
 ## 2. Traceability (acceptance criteria → tests)
 
@@ -51,7 +51,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | AC-01 | FR-01 | TC-01 | PASS |
 | AC-02 | FR-02 | TC-02 | PASS |
 | AC-03 | FR-03 | TC-03, TC-04, TC-18 | PASS |
-| AC-04 | NFR-08 | TC-05, TC-22 | PASS (TC-22 TODO) |
+| AC-04 | NFR-08 | TC-05, TC-22 | PASS |
 | AC-05 | FR-04, FR-05 | TC-07 | PASS |
 | AC-06 | FR-06 | TC-07 | PASS |
 | AC-07 | FR-07 | — | retired |
@@ -59,7 +59,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | AC-09 | FR-10 | TC-23 | PASS |
 | AC-10 | FR-11 | TC-09 | PASS |
 | AC-11 | FR-11, NFR-04 | TC-10 | PASS |
-| AC-12 | FR-13, NFR-01 | TC-11, TC-22 | PASS (TC-22 TODO) |
+| AC-12 | FR-13, NFR-01 | TC-11, TC-22 | PASS |
 | AC-13 | NFR-03 | TC-12, TC-14 | PASS |
 | AC-14 | NFR-05 | TC-17 | PASS |
 | AC-15 | FR-12 | TC-18 | PASS |

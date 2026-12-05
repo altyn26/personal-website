@@ -14,8 +14,8 @@ Do not show where things are. Write down what the person says and does.
 | 1 | "Open altyngul.freedev.app. In one sentence, who is this site about?" | Says name + KBTU student (+ Information Systems) | AC-01 |
 | 2 | "Switch the site to the language you're most comfortable with." | Finds ҚАЗ/РУС/ENG and switches | AC-02 |
 | 3 | "Find out which school Altyngul finished before university." | Finds Education → school | AC-05 |
-| 4 | "Find one of her favourite books and its author." | Finds Life → books | AC-06 |
-| 5 | "Open one photo in the gallery, look at the next one, then close it." | Opens, swipes/clicks next, closes | AC-07 |
+| 4 | "Find one of her favourite books and open its description." | Finds Life → book shelf → dialog | AC-06, AC-19 |
+| 5 | "Find my favourite song." (replaced the gallery task after the gallery was removed) | Finds Life → On repeat | AC-21 |
 | 6 | "Find a project she made and open its code." | Projects → a project → GitHub opens | AC-08 |
 | 7 | "Imagine you want to write to her. Try to send a message with the form, but first press the button with the fields empty." | Sees error messages, understands them | AC-09, AC-10 |
 | 8 | "Go back to the home page." | Uses the logo or menu | AC-12 |

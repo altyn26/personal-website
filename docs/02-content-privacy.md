@@ -49,7 +49,21 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 
 Excluded project: `expense-tracker-cli` on my GitHub is a fork of another developer's repository, so it is not presented as my project.
 
-Iteration 2c: eight personal photos used only in the old gallery were removed from the site (cafe, forest, study, sunset, curly, hoodie, peace, night). A Digital Week photo with a friend was first left out; after my friend agreed, it replaced my solo Digital Week photo. The volunteer-badge selfie was removed at my request. Book covers and drama/anime posters: I asked for real covers; the AI declined to add them (copyrighted images), so the CSS spines and typographic posters stay. In iteration 2d the site got a technical option to show local cover/poster images (`assets/js/media.js`, folders `assets/images/books` and `assets/images/posters`) with a required `source` field. I will add only images I have the right or permission to use; currently none are switched on.
+Iteration 2c: eight personal photos used only in the old gallery were removed from the site (cafe, forest, study, sunset, curly, hoodie, peace, night). A Digital Week photo with a friend was first left out; after my friend agreed, it replaced my solo Digital Week photo. The volunteer-badge selfie was removed at my request. Book covers and drama/anime posters: I asked for real covers; the AI declined to add them (copyrighted images), so the CSS spines and typographic posters stay. In iteration 2d the site got a technical option to show local cover/poster images (`assets/js/media.js`, folders `assets/images/books` and `assets/images/posters`) with a required `source` field. I will add only images I have the right or permission to use; On 2026-12-05 I added nine images myself (commit `f59f949`, authored by me) and switched them on. Sources as I recorded them:
+
+| Item | File | Source I recorded |
+|---|---|---|
+| «Нежно к себе» | `assets/images/books/b1-nezhno-k-sebe.webp` | https://secrets.tbank.ru/knigi-dlya-biznesa/k-sebe-nezhno/ |
+| «Большая четвёрка» | `assets/images/books/b2-bolshaya-chetvyorka.webp` | https://www.labirint.ru/books/682187/ |
+| «Жизнь взаймы» | `assets/images/books/b3-zhizn-vzaymy.webp` | https://www.homosapiens.lt/lt/produktas/zhizn-vzajmy-ili-u-neba-ljubimchikov-net-imp-976591/ |
+| «Тайное желание» | `assets/images/books/b4-taynoe-zhelanie.webp` | https://eksmo.ru/book/taynoe-zhelanie-ITD802294/ |
+| Reply 1988 | `assets/images/posters/reply-1988.webp` | https://www.kinopoisk.ru/series/944829/ |
+| Twinkling Watermelon | `assets/images/posters/twinkling-watermelon.webp` | https://www.ivi.ru/watch/mertsayuschij-arbuz |
+| The Apothecary Diaries | `assets/images/posters/apothecary-diaries.webp` | old.yummyani.me (catalog page) |
+| A Silent Voice | `assets/images/posters/a-silent-voice.webp` | ru.wikipedia.org (article «Форма голоса») |
+| Sakamoto Days | `assets/images/posters/sakamoto-days.webp` | ru.wikipedia.org (article «Дни Сакамото») |
+
+These covers and posters remain the property of their publishers and studios. The site names the source under each image. If a rights holder objects, the image is switched off in `media.js` (`show: false`) and the CSS cover returns immediately.
 
 Excluded photo: one selfie with a recognisable person in the background was not used, because I don't have that person's permission. One duplicate photo was also removed. Photo metadata (EXIF, including any GPS location) was removed when the images were converted to WebP.
 

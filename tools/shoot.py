@@ -21,7 +21,7 @@ with sync_playwright() as p:
                 info = page.evaluate("""() => ({
                   lang: document.documentElement.lang, title: document.title,
                   overflow: document.documentElement.scrollWidth - window.innerWidth,
-                  fontKz: document.fonts.check('16px Nunito', 'ӘҒҚҢӨҰҮҺІ'),
+                  fontKz: document.fonts.check('16px "Golos Text"', 'ӘҒҚҢӨҰҮҺІ') && document.fonts.check('600 16px "Cormorant Garamond"', 'ӘҒҚҢӨҰҮҺІ'),
                   missingAlt: [...document.images].filter(i => !i.alt).length,
                   brokenImg: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && !i.src.startsWith('data:')).length
                 })""")
