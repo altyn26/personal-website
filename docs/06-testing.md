@@ -6,7 +6,7 @@ Legend: **A** = automated (Playwright + Chrome, `tools/functional.py`, `tools/sh
 
 ## 1. Test cases
 
-Automated suite after version 2: **30 / 30** functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
+Automated suite after iteration 2c: **28 / 28** (gallery tests retired, Life page tests added) functional checks pass (`python3 tools/functional.py`), `node tools/check_i18n.js` → 305 keys × 3 languages, 384 key uses, consistent.
 
 | Test ID | Type | AC / NFR | What is tested | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Automated suite after version 2: **30 / 30** functional checks pass (`python3 to
 | TC-05 | A | AC-04, NFR-08 | Kazakh letters in site font | On every Kazakh page run `document.fonts.check('16px Nunito','ӘҒҚҢӨҰҮҺІ')` | true | true on all 6 pages | PASS | `shoot.py` output |
 | TC-06 | A | NFR-07, NFR-08 | Translation completeness | `node tools/check_i18n.js` | Same 194 keys in kk/ru/en, all HTML keys exist, English fallback = en.js | OK | PASS | console output |
 | TC-07 | A | AC-05, AC-06, AC-08 | Required content present | Open Education, Life, Projects in 3 languages | KBTU, SITE, IS, 3rd year, school, 6 courses; hobbies, 4 books, Senate, gallery; 3 projects, skills, plans | Present; screenshots reviewed | PASS | `shots/desktop-*-*.png` |
-| TC-08 | A | AC-07 | Gallery keyboard control | Focus first photo, Enter, →, Esc | Opens; next photo; closes; focus returns to the photo | As expected | PASS | `functional.py` output |
+| TC-08 *(retired in 2c)* | A | AC-07 | Gallery keyboard control | Focus first photo, Enter, →, Esc | Opens; next photo; closes; focus returns to the photo | As expected | PASS | `functional.py` output |
 | TC-09 | A | AC-10 | Form validation | Submit empty form; enter `bad@`; switch language | 3 errors, focus on first invalid field; errors re-translated | As expected | PASS | `functional.py` output |
 | TC-10 | A | AC-11, NFR-04 | Valid form | Fill valid data, submit | Success message, `mailto:` opened, no request to the server | As expected | PASS | `functional.py` output |
 | TC-11 | A | AC-12, NFR-01 | Responsive layout | 6 pages × 3 languages at 1366 px and 375 px | No horizontal scroll; menu opens/closes | Overflow 0 px everywhere | PASS | `shoot.py` output |
@@ -36,10 +36,11 @@ Automated suite after version 2: **30 / 30** functional checks pass (`python3 to
 | TC-24 | U | US-01…US-07 | Test with another person | Follow `docs/07-user-test.md` | Tasks completed; problems recorded | | TODO | notes + screenshots |
 | TC-25 | M | NFR-05 | Secrets and account security | `git grep -nIE "password\|passwd\|secret\|api[_-]?key\|token"`; check GitHub 2FA | No secrets; 2FA on | `git grep`: only words in documentation, no values; 2FA enabled 2026-12-04 | PASS | screenshot of GitHub 2FA page |
 | TC-27 | A | AC-17, FR-14 | Theme switch | Click the theme button; open the next page | `data-theme="dark"`; kept on the next page; text contrast ≥ 4.5:1 in dark (calculated: 8.5 – 15:1) | As expected | PASS | `functional.py` output |
-| TC-28 | A | AC-18, FR-15 | Gallery filter | Click "Nature", open a photo, press → | Only nature photos visible; lightbox stays inside them | As expected | PASS | `functional.py` output |
+| TC-28 *(retired in 2c)* | A | AC-18, FR-15 | Gallery filter | Click "Nature", open a photo, press → | Only nature photos visible; lightbox stays inside them | As expected | PASS | `functional.py` output |
 | TC-29 | A | AC-19, FR-16 | Book dialog | Click the 2nd book; press Esc | Dialog opens with author and genre; Esc closes it | As expected | PASS | `functional.py` output |
 | TC-30 | A | AC-20, FR-17 | Case studies and course cards | Open a case study and a course card | Solution and contribution visible; card expands | As expected | PASS | `functional.py` output |
 | TC-31 | A | NFR-03, NFR-06 | Lighthouse after redesign (v2) | Lighthouse mobile, kk: Home, Life, Projects | Accessibility ≥ 95, Performance ≥ 85 | Accessibility 100 / 100 / 100 (after fixing heading order on Life, D-14); Performance 85 / 85 / 93 | PASS | `evidence/lighthouse/v2-*.html` |
+| TC-32 | A | AC-21 | Life page content (2c) | Open Life | 5 posters; Senate collage with 5 captioned photos; 3 illustrations and no personal photos in "Life in details" | As expected | PASS | `functional.py` output |
 | TC-26 | M | Reliability | Source backup | Repository on GitHub, release tag | Latest commit on GitHub equals the deployed files | | TODO | GitHub screenshot |
 
 ## 2. Traceability (acceptance criteria → tests)
@@ -52,7 +53,7 @@ Automated suite after version 2: **30 / 30** functional checks pass (`python3 to
 | AC-04 | NFR-08 | TC-05, TC-22 | PASS (TC-22 TODO) |
 | AC-05 | FR-04, FR-05 | TC-07 | PASS |
 | AC-06 | FR-06 | TC-07 | PASS |
-| AC-07 | FR-07 | TC-08 | PASS |
+| AC-07 | FR-07 | — | retired |
 | AC-08 | FR-08, FR-09 | TC-07 | PASS |
 | AC-09 | FR-10 | TC-23 | TODO |
 | AC-10 | FR-11 | TC-09 | PASS |
@@ -63,7 +64,8 @@ Automated suite after version 2: **30 / 30** functional checks pass (`python3 to
 | AC-15 | FR-12 | TC-18 | PASS |
 | AC-16 | NFR-03 | TC-13 | PASS |
 | AC-17 | FR-14 | TC-27 | PASS |
-| AC-18 | FR-15 | TC-28 | PASS |
+| AC-18 | FR-15 | — | retired |
+| AC-21 | FR-06 | TC-32 | PASS |
 | AC-19 | FR-16 | TC-29 | PASS |
 | AC-20 | FR-17 | TC-30 | PASS |
 

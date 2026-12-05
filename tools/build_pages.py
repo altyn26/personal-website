@@ -6,7 +6,7 @@ import json, re, html, hashlib, base64, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '4'  # asset version for cache busting (D-13); bump on every release
+V = '5'  # asset version for cache busting (D-13); bump on every release
 src = (ROOT / 'assets/js/i18n/en.js').read_text()
 EN = json.loads(src[src.index('= {') + 2: src.rindex('}') + 1])
 
@@ -66,6 +66,7 @@ ICONS = {
  'users': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/>',
  'spark': '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
  'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ 'chart': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m4 8 6-4 6 6 5-4"/>',
 }
 def ic(name, cls='icon'):
     return f'<svg class="{cls}" aria-hidden="true" focusable="false" viewBox="0 0 24 24">{ICONS[name]}</svg>'
@@ -298,18 +299,19 @@ education = f'''{hero("edu.title", "edu.lead", "edu.eyebrow")}
       <div class="container next-chapter">
         <div>{T("edu.beyond.eyebrow", "p", "eyebrow")}<h2 id="beyond-title" data-i18n="edu.beyond.title">{t("edu.beyond.title")}</h2>{T("edu.beyond.lead", "p", "lead serif-i")}</div>
         <article class="card reveal">
+          {ic("chart", "icon icon-lg")}
           {T("edu.beyond.card.t", "h3")}
           {T("edu.beyond.card.d", "p")}
-          <ul class="tags"><li>Data Analytics</li><li>SQL</li><li>Python</li><li>DataGroup</li></ul>
+          <ul class="tags"><li>Data Analytics</li><li>SQL</li><li>Python</li><li>Business Analytics</li></ul>
         </article>
       </div>
     </section>'''
 
 # ================= LIFE =================
 watch = [('drama', 'reply', True), ('drama', 'melon', True), ('anime', 'apo', False), ('anime', 'voice', False), ('anime', 'saka', False)]
-watch_html = '\n'.join(
-    f'''              <li><small data-i18n="watch.{kind}">{t(f"watch.{kind}")}</small><br>{T(f"watch.{k}.t", "strong")}{T(f"watch.{k}.d") if d else ""}</li>'''
-    for kind, k, d in watch)
+posters_html = '\n'.join(
+    f'''          <li class="poster poster-{i} reveal"><small data-i18n="watch.{kind}">{t(f"watch.{kind}")}</small>{T(f"watch.{k}.t", "strong")}{T(f"watch.{k}.d", "span") if d else ""}</li>'''
+    for i, (kind, k, d) in enumerate(watch, 1))
 
 def tile(cls, icon, k, extra=''):
     return f'''          <article class="tile {cls} reveal">
@@ -321,14 +323,20 @@ bento = f'''          <article class="tile photo t-nature reveal">
             {I("mountains")}
             <div>{T("tile.nature.t", "h2")}{T("tile.nature.d", "p")}</div>
           </article>
-{tile("t-music blush", "music", "music")}
-{tile("t-pages sage", "book", "pages")}
+          <article class="tile t-music blush reveal">
+            {ic("music", "icon icon-lg")}
+            <div>{T("tile.music.t", "h2")}{T("tile.music.d", "p")}
+              <ol class="tracks">
+                <li><span class="disc" aria-hidden="true"></span><span><strong>Je Veux</strong><small>ZAZ</small></span></li>
+                <li><span class="disc" aria-hidden="true"></span><span><strong>This Is the Life</strong><small>Amy Macdonald</small></span></li>
+                <li><span class="disc" aria-hidden="true"></span><span><strong>The Greatest</strong><small>Sia</small></span></li>
+              </ol>
+            </div>
+          </article>
+{tile("t-pages sage", "book", "pages", extra=f'<a class="text-link" href="#lib-title"><span data-i18n="lib.eyebrow">{t("lib.eyebrow")}</span>{ic("arrow")}</a>')}
           <article class="tile dark t-stories reveal">
             {ic("tv", "icon icon-lg")}
-            <div>{T("tile.stories.t", "h2")}{T("tile.stories.d", "p")}
-            <ul class="watch">
-{watch_html}
-            </ul></div>
+            <div>{T("tile.stories.t", "h2")}{T("tile.stories.d", "p")}<a class="text-link light" href="#watch-title"><span data-i18n="watch.eyebrow">{t("watch.eyebrow")}</span>{ic("arrow")}</a></div>
           </article>
           <article class="tile photo t-walks reveal">
             {I("park")}
@@ -340,14 +348,38 @@ books_html = '\n'.join(f'''          <button type="button" class="book book-{i} 
             <span class="b-author" data-i18n="book.b{i}.a">{t(f"book.b{i}.a")}</span>
           </button>''' for i in range(1, 5))
 
-gallery = [('mountains', 'nature'), ('cafe', 'everyday'), ('hero', 'university'), ('forest', 'nature'), ('study', 'everyday'),
-           ('sunset', 'nature'), ('reading', 'university'), ('curly', 'everyday'), ('park', 'nature'), ('peace', 'everyday'),
-           ('hoodie', 'everyday'), ('night', 'everyday')]
-gal_html = '\n'.join(f'''          <figure data-cat="{cat}"><a href="assets/img/{p}.webp" data-lightbox>{I(p)}</a><figcaption>{ic("pin")}<span data-i18n="photo.{p}.c">{t(f"photo.{p}.c")}</span></figcaption></figure>''' for p, cat in gallery)
-filters = ''.join(f'<button type="button" data-filter="{f}" aria-pressed="{"true" if f == "all" else "false"}" data-i18n="gal.{f}">{t(f"gal.{f}")}</button>' for f in ['all', 'nature', 'university', 'everyday'])
 senate_k = ''.join(f'<li data-i18n="senate.k{i}">{t(f"senate.k{i}")}</li>' for i in range(1, 5))
 
-life = f'''{hero("life.title", "life.lead", "life.eyebrow")}
+collage_items = [('senate-digital', 'digital', 'c1'), ('senate-arena', 'arena', 'c2'), ('senate-flag', 'flag', 'c3'), ('senate-mirror', 'mirror', 'c4'), ('senate-volunteer', 'volunteer', 'c5')]
+collage = '\n'.join(f'''          <figure class="{c} reveal">{I(img, key=f"sp.{k}.a")}<figcaption data-i18n="sp.{k}">{t(f"sp.{k}")}</figcaption></figure>''' for img, k, c in collage_items)
+ART = {
+ 'm1': '<circle cx="150" cy="44" r="14"/><path d="M8 140 52 70l22 30 16-20 30 40 28-48 40 68"/><path d="M30 140v-16l-8 0 8-12-6 0 6-10 6 10-6 0 8 12-8 0M176 140v-14l-7 0 7-11-5 0 5-9 5 9-5 0 7 11-7 0"/><path d="M4 150c50-8 110 8 192-2"/>',
+ 'm2': '<path d="M36 128h128"/><path d="M58 128c0-10 18-14 42-8 24-6 42-2 42 8"/><path d="M100 120V96M58 120c0-10 18-14 42-8 24-6 42-2 42 8V96c0-10-18-14-42-8-24-6-42-2-42 8Z"/><path d="M150 128V58l-22-10"/><path d="M118 44l22-8 6 18-22 8Z"/><path d="M40 128v-22h18v22M43 106c0-6 12-6 12 0"/><path d="M58 112c6 0 8 8 0 8"/>',
+ 'm3': '<circle cx="100" cy="74" r="26"/><path d="M8 140h184"/><path d="M14 140v-30h16v30M30 140V96h20v44M50 140v-24h14v24M70 140V86h18v54M88 140v-36h22v36M110 140V92h16v48M126 140v-26h18v26M144 140V102h20v38M164 140v-22h22v22"/><path d="M40 46c4-4 8-4 12 0 4-4 8-4 12 0M140 36c3-3 6-3 9 0 3-3 6-3 9 0"/>',
+}
+moments_html = '\n'.join(f'''          <figure class="moment m-{i} reveal"><svg viewBox="0 0 200 160" class="draw" aria-hidden="true">{ART[f"m{i}"]}</svg><figcaption data-i18n="moments.m{i}">{t(f"moments.m{i}")}</figcaption></figure>''' for i in (1, 2, 3))
+
+LIFE_HERO = f'''    <section class="page-hero life-hero">
+      <div class="container life-hero-grid">
+        <div>
+          {T("life.eyebrow", "p", "eyebrow")}
+          {T("life.title", "h1")}
+          {T("life.lead", "p", "lead")}
+        </div>
+        <figure class="life-art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" class="draw">
+            <circle cx="262" cy="46" r="18"/>
+            <path d="M20 168 L104 66 L132 98 L150 78 L174 108 L210 52 L300 168"/>
+            <path d="M92 82 L104 92 L116 80 M198 66 L210 78 L224 64"/>
+            <path d="M10 178 C 80 168, 160 186, 310 172"/>
+            <path d="M40 186 C 90 180, 150 192, 230 184"/>
+          </svg>
+          <figcaption data-i18n="life.note">{t("life.note")}</figcaption>
+        </figure>
+      </div>
+    </section>'''
+
+life = f'''{LIFE_HERO}
 
     <section class="section pt-sm" aria-label="{t("life.title")}" data-i18n-attr="aria-label:life.title">
       <div class="container bento">
@@ -376,38 +408,42 @@ life = f'''{hero("life.title", "life.lead", "life.eyebrow")}
       </div>
     </dialog>
 
-    <section class="section" aria-labelledby="senate-title">
+    <section class="section dark-band" aria-labelledby="watch-title">
       <div class="container">
-        <article class="card senate reveal">
-          <span class="badge" aria-hidden="true">{ic("users")}</span>
-          <div>
-            {T("senate.eyebrow", "p", "eyebrow")}
-            <h2 id="senate-title" data-i18n="senate.title">{t("senate.title")}</h2>
-            {T("senate.lead", "p", "serif-i")}
-            {T("senate.text", "p")}
-            <ul class="tags">{senate_k}</ul>
-          </div>
-        </article>
+{head("watch.eyebrow", "watch.title", None, "watch-title")}
+        <ul class="posters">
+{posters_html}
+        </ul>
       </div>
     </section>
 
-    <section class="section pt-0" aria-labelledby="gallery-title">
-      <div class="container">
-{head("gal.eyebrow", "gal.title", "gal.lead", "gallery-title")}
-        <div class="filters" role="group" aria-label="{t("gal.filter")}" data-i18n-attr="aria-label:gal.filter">{filters}</div>
-        <div class="gallery">
-{gal_html}
+    <section class="section" aria-labelledby="senate-title">
+      <div class="container senate-grid">
+        <div class="reveal">
+          {T("senate.eyebrow", "p", "eyebrow")}
+          <h2 id="senate-title" data-i18n="senate.title">{t("senate.title")}</h2>
+          {T("senate.lead", "p", "lead serif-i")}
+          {T("senate.text", "p")}
+          <ul class="highlights">
+            <li>{ic("spark")}<div>{T("senate.h1.t", "h3")}{T("senate.h1.d", "p")}</div></li>
+            <li>{ic("star")}<div>{T("senate.h2.t", "h3")}{T("senate.h2.d", "p")}</div></li>
+          </ul>
+          <ul class="tags">{senate_k}</ul>
+        </div>
+        <div class="collage">
+{collage}
         </div>
       </div>
     </section>
 
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
-      <img class="lightbox-img" src="data:," alt="">
-      <button type="button" class="lightbox-close" aria-label="{t("ui.close")}" data-i18n-attr="aria-label:ui.close">{ic("close")}</button>
-      <button type="button" class="lightbox-prev" aria-label="{t("ui.prev")}" data-i18n-attr="aria-label:ui.prev">{ic("left")}</button>
-      <button type="button" class="lightbox-next" aria-label="{t("ui.next")}" data-i18n-attr="aria-label:ui.next">{ic("right")}</button>
-      <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
-    </div>'''
+    <section class="section pt-0" aria-labelledby="moments-title">
+      <div class="container">
+{head("moments.eyebrow", "moments.title", "moments.lead", "moments-title")}
+        <div class="grid grid-3 moments">
+{moments_html}
+        </div>
+      </div>
+    </section>'''
 
 # ================= PROJECTS =================
 def case(k, img, tech, links):

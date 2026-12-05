@@ -9,14 +9,14 @@
   <meta name="theme-color" content="#f8f3ec">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=4">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("site-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <script src="assets/js/i18n/kk.js?v=4" defer></script>
-  <script src="assets/js/i18n/ru.js?v=4" defer></script>
-  <script src="assets/js/i18n/en.js?v=4" defer></script>
-  <script src="assets/js/i18n.js?v=4" defer></script>
-  <script src="assets/js/ui.js?v=4" defer></script>
+  <script src="assets/js/i18n/kk.js?v=5" defer></script>
+  <script src="assets/js/i18n/ru.js?v=5" defer></script>
+  <script src="assets/js/i18n/en.js?v=5" defer></script>
+  <script src="assets/js/i18n.js?v=5" defer></script>
+  <script src="assets/js/ui.js?v=5" defer></script>
 </head>
 <body data-page="life">
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -48,15 +48,27 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero">
-      <div class="container">
-        <p class="eyebrow" data-i18n="life.eyebrow">Life</p>
-        <h1 data-i18n="life.title">Life beyond the classroom</h1>
-        <p class="lead" data-i18n="life.lead">A collection of things that make me, me.</p>
+    <section class="page-hero life-hero">
+      <div class="container life-hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="life.eyebrow">Life / 02</p>
+          <h1 data-i18n="life.title">Life beyond the classroom.</h1>
+          <p class="lead" data-i18n="life.lead">A collection of things that make me, me.</p>
+        </div>
+        <figure class="life-art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" class="draw">
+            <circle cx="262" cy="46" r="18"/>
+            <path d="M20 168 L104 66 L132 98 L150 78 L174 108 L210 52 L300 168"/>
+            <path d="M92 82 L104 92 L116 80 M198 66 L210 78 L224 64"/>
+            <path d="M10 178 C 80 168, 160 186, 310 172"/>
+            <path d="M40 186 C 90 180, 150 192, 230 184"/>
+          </svg>
+          <figcaption data-i18n="life.note">Collect moments, not things.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section pt-sm" aria-label="Life beyond the classroom" data-i18n-attr="aria-label:life.title">
+    <section class="section pt-sm" aria-label="Life beyond the classroom." data-i18n-attr="aria-label:life.title">
       <div class="container bento">
           <article class="tile photo t-nature reveal">
             <img src="assets/img/mountains.webp" width="1100" height="825" alt="Altyngul standing in the mountains on an autumn day" data-i18n-attr="alt:photo.mountains" loading="lazy" decoding="async">
@@ -64,22 +76,21 @@
           </article>
           <article class="tile t-music blush reveal">
             <svg class="icon icon-lg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-            <div><h2 data-i18n="tile.music.t">On repeat</h2><p data-i18n="tile.music.d">Music for every mood — it is part of my everyday life.</p></div>
+            <div><h2 data-i18n="tile.music.t">On repeat</h2><p data-i18n="tile.music.d">My personal soundtrack.</p>
+              <ol class="tracks">
+                <li><span class="disc" aria-hidden="true"></span><span><strong>Je Veux</strong><small>ZAZ</small></span></li>
+                <li><span class="disc" aria-hidden="true"></span><span><strong>This Is the Life</strong><small>Amy Macdonald</small></span></li>
+                <li><span class="disc" aria-hidden="true"></span><span><strong>The Greatest</strong><small>Sia</small></span></li>
+              </ol>
+            </div>
           </article>
           <article class="tile t-pages sage reveal">
             <svg class="icon icon-lg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg>
-            <div><h2 data-i18n="tile.pages.t">Between the pages</h2><p data-i18n="tile.pages.d">Reading and the stories that stay with me.</p></div>
+            <div><h2 data-i18n="tile.pages.t">Between the pages</h2><p data-i18n="tile.pages.d">Reading and the stories that stay with me.</p><a class="text-link" href="#lib-title"><span data-i18n="lib.eyebrow">My personal library</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="tile dark t-stories reveal">
             <svg class="icon icon-lg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4"/></svg>
-            <div><h2 data-i18n="tile.stories.t">My comfort stories</h2><p data-i18n="tile.stories.d">Korean dramas and anime I come back to.</p>
-            <ul class="watch">
-              <li><small data-i18n="watch.drama">K-drama</small><br><strong data-i18n="watch.reply.t">Reply 1988 (2015)</strong><span data-i18n="watch.reply.d">Family, friendship and nostalgia.</span></li>
-              <li><small data-i18n="watch.drama">K-drama</small><br><strong data-i18n="watch.melon.t">Twinkling Watermelon (2023)</strong><span data-i18n="watch.melon.d">Youth, music and family.</span></li>
-              <li><small data-i18n="watch.anime">Anime</small><br><strong data-i18n="watch.apo.t">The Apothecary Diaries (2023)</strong></li>
-              <li><small data-i18n="watch.anime">Anime</small><br><strong data-i18n="watch.voice.t">A Silent Voice (2016)</strong></li>
-              <li><small data-i18n="watch.anime">Anime</small><br><strong data-i18n="watch.saka.t">Sakamoto Days (2025)</strong></li>
-            </ul></div>
+            <div><h2 data-i18n="tile.stories.t">My comfort stories</h2><p data-i18n="tile.stories.d">Korean dramas and anime I come back to.</p><a class="text-link light" href="#watch-title"><span data-i18n="watch.eyebrow">My comfort watchlist</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
           <article class="tile photo t-walks reveal">
             <img src="assets/img/park.webp" width="616" height="1100" alt="Altyngul sitting on the grass in a park" data-i18n-attr="alt:photo.park" loading="lazy" decoding="async">
@@ -127,52 +138,58 @@
       </div>
     </dialog>
 
-    <section class="section" aria-labelledby="senate-title">
+    <section class="section dark-band" aria-labelledby="watch-title">
       <div class="container">
-        <article class="card senate reveal">
-          <span class="badge" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span>
-          <div>
-            <p class="eyebrow" data-i18n="senate.eyebrow">Campus life</p>
-            <h2 id="senate-title" data-i18n="senate.title">SITE Student Senate · Events Team</h2>
-            <p class="serif-i" data-i18n="senate.lead">Making university life more memorable.</p>
-            <p data-i18n="senate.text">I&#x27;m a member of my faculty&#x27;s Student Senate, in the Events team — we help organise events for SITE students.</p>
-            <ul class="tags"><li data-i18n="senate.k1">Teamwork</li><li data-i18n="senate.k2">Creativity</li><li data-i18n="senate.k3">Communication</li><li data-i18n="senate.k4">Event organisation</li></ul>
-          </div>
-        </article>
+        <div class="section-head single">
+          <div><p class="eyebrow" data-i18n="watch.eyebrow">My comfort watchlist</p><h2 id="watch-title" data-i18n="watch.title">Stories I keep coming back to.</h2></div>
+          
+        </div>
+        <ul class="posters">
+          <li class="poster poster-1 reveal"><small data-i18n="watch.drama">K-drama</small><strong data-i18n="watch.reply.t">Reply 1988 (2015)</strong><span data-i18n="watch.reply.d">Family, friendship and nostalgia.</span></li>
+          <li class="poster poster-2 reveal"><small data-i18n="watch.drama">K-drama</small><strong data-i18n="watch.melon.t">Twinkling Watermelon (2023)</strong><span data-i18n="watch.melon.d">Youth, music and family.</span></li>
+          <li class="poster poster-3 reveal"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.apo.t">The Apothecary Diaries (2023)</strong></li>
+          <li class="poster poster-4 reveal"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.voice.t">A Silent Voice (2016)</strong></li>
+          <li class="poster poster-5 reveal"><small data-i18n="watch.anime">Anime</small><strong data-i18n="watch.saka.t">Sakamoto Days (2025)</strong></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section pt-0" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="senate-title">
+      <div class="container senate-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="senate.eyebrow">Campus life</p>
+          <h2 id="senate-title" data-i18n="senate.title">SITE Student Senate · Events Team</h2>
+          <p class="lead serif-i" data-i18n="senate.lead">Making university life more memorable.</p>
+          <p data-i18n="senate.text">I&#x27;m a member of my faculty&#x27;s Student Senate, in the Events team — we help organise events for SITE students.</p>
+          <ul class="highlights">
+            <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><div><h3 data-i18n="senate.h1.t">Digital Week</h3><p data-i18n="senate.h1.d">I helped turn ideas into visuals for faculty events such as Digital Week.</p></div></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg><div><h3 data-i18n="senate.h2.t">Freshers&#x27; initiation</h3><p data-i18n="senate.h2.d">I performed in our faculty&#x27;s act at the initiation for first-year students.</p></div></li>
+          </ul>
+          <ul class="tags"><li data-i18n="senate.k1">Teamwork</li><li data-i18n="senate.k2">Creativity</li><li data-i18n="senate.k3">Communication</li><li data-i18n="senate.k4">Event organisation</li></ul>
+        </div>
+        <div class="collage">
+          <figure class="c1 reveal"><img src="assets/img/senate-digital.webp" width="675" height="900" alt="Altyngul taking a mirror selfie inside a Digital Week photo frame styled like the Paint program" data-i18n-attr="alt:sp.digital.a" loading="lazy" decoding="async"><figcaption data-i18n="sp.digital">Digital Week photo zone</figcaption></figure>
+          <figure class="c2 reveal"><img src="assets/img/senate-arena.webp" width="675" height="900" alt="Altyngul smiling on a balcony above a crowded arena with a lit stage" data-i18n-attr="alt:sp.arena.a" loading="lazy" decoding="async"><figcaption data-i18n="sp.arena">Freshers&#x27; initiation</figcaption></figure>
+          <figure class="c3 reveal"><img src="assets/img/senate-flag.webp" width="675" height="900" alt="Blue flag of the School of Information Technology and Engineering in an arena" data-i18n-attr="alt:sp.flag.a" loading="lazy" decoding="async"><figcaption data-i18n="sp.flag">The SITE flag</figcaption></figure>
+          <figure class="c4 reveal"><img src="assets/img/senate-mirror.webp" width="675" height="900" alt="Mirror selfie in a hand-painted theatre-style photo zone with a red curtain" data-i18n-attr="alt:sp.mirror.a" loading="lazy" decoding="async"><figcaption data-i18n="sp.mirror">Faculty photo zone</figcaption></figure>
+          <figure class="c5 reveal"><img src="assets/img/senate-volunteer.webp" width="675" height="900" alt="Selfie of Altyngul with a volunteer badge, showing a peace sign" data-i18n-attr="alt:sp.volunteer.a" loading="lazy" decoding="async"><figcaption data-i18n="sp.volunteer">Volunteering for SITE</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0" aria-labelledby="moments-title">
       <div class="container">
         <div class="section-head">
-          <div><p class="eyebrow" data-i18n="gal.eyebrow">Сәттер · Moments</p><h2 id="gallery-title" data-i18n="gal.title">Little moments, big memories</h2></div>
-          <p data-i18n="gal.lead">Not every moment needs to be extraordinary to be worth remembering.</p>
+          <div><p class="eyebrow" data-i18n="moments.eyebrow">Little moments</p><h2 id="moments-title" data-i18n="moments.title">Life in details.</h2></div>
+          <p data-i18n="moments.lead">Moments worth keeping.</p>
         </div>
-        <div class="filters" role="group" aria-label="Filter photos" data-i18n-attr="aria-label:gal.filter"><button type="button" data-filter="all" aria-pressed="true" data-i18n="gal.all">All moments</button><button type="button" data-filter="nature" aria-pressed="false" data-i18n="gal.nature">Nature</button><button type="button" data-filter="university" aria-pressed="false" data-i18n="gal.university">University</button><button type="button" data-filter="everyday" aria-pressed="false" data-i18n="gal.everyday">Everyday life</button></div>
-        <div class="gallery">
-          <figure data-cat="nature"><a href="assets/img/mountains.webp" data-lightbox><img src="assets/img/mountains.webp" width="1100" height="825" alt="Altyngul standing in the mountains on an autumn day" data-i18n-attr="alt:photo.mountains" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.mountains.c">In the mountains</span></figcaption></figure>
-          <figure data-cat="everyday"><a href="assets/img/cafe.webp" data-lightbox><img src="assets/img/cafe.webp" width="739" height="1100" alt="Altyngul with a cup of tea in a pink café" data-i18n-attr="alt:photo.cafe" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.cafe.c">Tea in a pink café</span></figcaption></figure>
-          <figure data-cat="university"><a href="assets/img/hero.webp" data-lightbox><img src="assets/img/hero.webp" width="588" height="760" alt="Altyngul sitting on a bench in front of a university building, smiling" data-i18n-attr="alt:photo.hero" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.hero.c">In front of the university</span></figcaption></figure>
-          <figure data-cat="nature"><a href="assets/img/forest.webp" data-lightbox><img src="assets/img/forest.webp" width="547" height="1100" alt="Altyngul resting among green trees" data-i18n-attr="alt:photo.forest" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.forest.c">Among the trees</span></figcaption></figure>
-          <figure data-cat="everyday"><a href="assets/img/study.webp" data-lightbox><img src="assets/img/study.webp" width="825" height="1100" alt="Altyngul at a wooden table in a café" data-i18n-attr="alt:photo.study" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.study.c">A quiet café afternoon</span></figcaption></figure>
-          <figure data-cat="nature"><a href="assets/img/sunset.webp" data-lightbox><img src="assets/img/sunset.webp" width="1100" height="825" alt="Selfie against a pink sunset sky" data-i18n-attr="alt:photo.sunset" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.sunset.c">Pink sunset</span></figcaption></figure>
-          <figure data-cat="university"><a href="assets/img/reading.webp" data-lightbox><img src="assets/img/reading.webp" width="828" height="1024" alt="Altyngul with braided hair sitting next to a library bookshelf" data-i18n-attr="alt:photo.reading" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.reading.c">In the library</span></figcaption></figure>
-          <figure data-cat="everyday"><a href="assets/img/curly.webp" data-lightbox><img src="assets/img/curly.webp" width="824" height="1100" alt="Close-up portrait with wavy hair" data-i18n-attr="alt:photo.curly" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.curly.c">Wavy hair day</span></figcaption></figure>
-          <figure data-cat="nature"><a href="assets/img/park.webp" data-lightbox><img src="assets/img/park.webp" width="616" height="1100" alt="Altyngul sitting on the grass in a park" data-i18n-attr="alt:photo.park" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.park.c">A day in the park</span></figcaption></figure>
-          <figure data-cat="everyday"><a href="assets/img/peace.webp" data-lightbox><img src="assets/img/peace.webp" width="1100" height="825" alt="Altyngul showing a peace sign on a winter evening" data-i18n-attr="alt:photo.peace" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.peace.c">Winter evening</span></figcaption></figure>
-          <figure data-cat="everyday"><a href="assets/img/hoodie.webp" data-lightbox><img src="assets/img/hoodie.webp" width="825" height="1100" alt="Altyngul in a grey hoodie" data-i18n-attr="alt:photo.hoodie" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.hoodie.c">Grey hoodie</span></figcaption></figure>
-          <figure data-cat="everyday"><a href="assets/img/night.webp" data-lightbox><img src="assets/img/night.webp" width="1100" height="825" alt="Evening selfie by a river with city lights" data-i18n-attr="alt:photo.night" loading="lazy" decoding="async"></a><figcaption><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="photo.night.c">City lights by the river</span></figcaption></figure>
+        <div class="grid grid-3 moments">
+          <figure class="moment m-1 reveal"><svg viewBox="0 0 200 160" class="draw" aria-hidden="true"><circle cx="150" cy="44" r="14"/><path d="M8 140 52 70l22 30 16-20 30 40 28-48 40 68"/><path d="M30 140v-16l-8 0 8-12-6 0 6-10 6 10-6 0 8 12-8 0M176 140v-14l-7 0 7-11-5 0 5-9 5 9-5 0 7 11-7 0"/><path d="M4 150c50-8 110 8 192-2"/></svg><figcaption data-i18n="moments.m1">Closer to nature</figcaption></figure>
+          <figure class="moment m-2 reveal"><svg viewBox="0 0 200 160" class="draw" aria-hidden="true"><path d="M36 128h128"/><path d="M58 128c0-10 18-14 42-8 24-6 42-2 42 8"/><path d="M100 120V96M58 120c0-10 18-14 42-8 24-6 42-2 42 8V96c0-10-18-14-42-8-24-6-42-2-42 8Z"/><path d="M150 128V58l-22-10"/><path d="M118 44l22-8 6 18-22 8Z"/><path d="M40 128v-22h18v22M43 106c0-6 12-6 12 0"/><path d="M58 112c6 0 8 8 0 8"/></svg><figcaption data-i18n="moments.m2">Student days</figcaption></figure>
+          <figure class="moment m-3 reveal"><svg viewBox="0 0 200 160" class="draw" aria-hidden="true"><circle cx="100" cy="74" r="26"/><path d="M8 140h184"/><path d="M14 140v-30h16v30M30 140V96h20v44M50 140v-24h14v24M70 140V86h18v54M88 140v-36h22v36M110 140V92h16v48M126 140v-26h18v26M144 140V102h20v38M164 140v-22h22v22"/><path d="M40 46c4-4 8-4 12 0 4-4 8-4 12 0M140 36c3-3 6-3 9 0 3-3 6-3 9 0"/></svg><figcaption data-i18n="moments.m3">Beauty in simple things</figcaption></figure>
         </div>
       </div>
     </section>
-
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
-      <img class="lightbox-img" src="data:," alt="">
-      <button type="button" class="lightbox-close" aria-label="Close" data-i18n-attr="aria-label:ui.close"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <button type="button" class="lightbox-prev" aria-label="Previous photo" data-i18n-attr="aria-label:ui.prev"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="lightbox-next" aria-label="Next photo" data-i18n-attr="aria-label:ui.next"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-      <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
-    </div>
   </main>
 
   <footer class="site-footer">

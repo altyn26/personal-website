@@ -27,6 +27,11 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 |---|---|---|---|---|---|
 | `assets/img/hero.webp` | Me on a bench near the KBTU main building | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/kbtu.webp` | Me smiling on a bench near the university building (added in v2.1) | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | One distant, unidentifiable person in the background |
+| `assets/img/senate-digital.webp` | Me in the Digital Week photo frame (mirror selfie) | My personal photo | Altyngul Baisultanova | Mine | People in the far background, not identifiable |
+| `assets/img/senate-arena.webp` | Me at the freshers' initiation, arena | My personal photo | Altyngul Baisultanova | Mine | Large crowd far away, not identifiable |
+| `assets/img/senate-flag.webp` | SITE flag in the arena | My personal photo | Altyngul Baisultanova | Mine (the SITE emblem belongs to KBTU; shown as part of a real event photo) | Distant figures |
+| `assets/img/senate-mirror.webp` | Mirror selfie in a faculty photo zone | My personal photo | Altyngul Baisultanova | Mine | No |
+| `assets/img/senate-volunteer.webp` | Selfie with a volunteer badge | My personal photo | Altyngul Baisultanova | Mine | A person partly visible behind me, face not shown |
 | `assets/img/reading.webp` | Me by a bookshelf | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/mountains.webp` | Me in the mountains | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
 | `assets/img/forest.webp` | Me among trees | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
@@ -45,6 +50,8 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 | Line icons (version 2) | Inline SVG icons in the pages | Drawn for this site as simple strokes (no icon library) | Altyngul Baisultanova | Part of the MIT-licensed code | — |
 
 Excluded project: `expense-tracker-cli` on my GitHub is a fork of another developer's repository, so it is not presented as my project.
+
+Iteration 2c: eight personal photos used only in the old gallery were removed from the site (cafe, forest, study, sunset, curly, hoodie, peace, night). A Digital Week photo with a friend was not used, because I don't have her permission.
 
 Excluded photo: one selfie with a recognisable person in the background was not used, because I don't have that person's permission. One duplicate photo was also removed. Photo metadata (EXIF, including any GPS location) was removed when the images were converted to WebP.
 

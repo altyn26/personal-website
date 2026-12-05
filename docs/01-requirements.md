@@ -55,7 +55,7 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 | FR-04 | The Education page shows KBTU, the school (SITE), the major (Information Systems), the year of study and the previous high school. | Must |
 | FR-05 | The Education page lists completed courses, each with an accurate one-sentence description. | Must |
 | FR-06 | The Life page presents hobbies and interests, favourite books and extracurricular activity (Student Senate, Events). | Must |
-| FR-07 | The Life page has a photo gallery. Clicking a photo opens a larger view that can be navigated and closed with the keyboard. | Should |
+| FR-07 | ~~Photo gallery with lightbox~~ — **replaced in iteration 2c** by "Life in details" (three original illustrations) and a captioned Senate photo collage. | — |
 | FR-08 | The Projects & plans page shows evidence of skills (this website and skills from courses) with links only to safe public pages (GitHub). | Must |
 | FR-09 | The Projects & plans page states future study and career plans. | Must |
 | FR-10 | The Contact page shows the contact methods (university email, Telegram) and a short privacy statement. | Must |
@@ -63,7 +63,7 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 | FR-12 | An unknown URL shows a custom 404 page in the selected language with a link back home. | Should |
 | FR-13 | On narrow screens the navigation collapses into a menu button that opens and closes the menu. | Must |
 | FR-14 | *(Iteration 2)* Every page has a light/dark theme switch; the choice is remembered, and the system setting is used by default. | Should |
-| FR-15 | *(Iteration 2)* The gallery can be filtered (All, Nature, University, Everyday life); the lightbox moves only through the visible photos. | Could |
+| FR-15 | ~~*(Iteration 2)* Gallery filters~~ — **removed in iteration 2c** by my decision (see below). | — |
 | FR-16 | *(Iteration 2)* The book shelf opens a dialog with title, author, genre and a short note for each book. | Could |
 | FR-17 | *(Iteration 2)* Projects are shown as case studies: problem, solution, technologies, my contribution and a code link. | Should |
 
@@ -96,7 +96,8 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 
 **US-04. Get to know her interests.** As a classmate, I want to see her hobbies, books, Senate activity and photos, so that I know what we might have in common. (FR-06, FR-07)
 - AC-06. Given I open Life, when I scroll, then I see the hobbies, the book cards, the Student Senate block and the gallery.
-- AC-07. Given the gallery, when I click a photo or press Enter on it, then a larger view opens; the arrow keys change the photo and Esc closes it, returning focus to the photo I opened.
+- AC-07. *(retired with FR-07; replaced by AC-21)*
+- AC-21. Given Life, when I scroll, then I see the music card with three songs, the watchlist, the Senate block with captioned photos and three "Life in details" illustrations without personal photos.
 
 **US-05. See skills and plans.** As a recruiter or admission committee member, I want to see her skills and plans, so that I can judge whether she fits. (FR-08, FR-09)
 - AC-08. Given I open Projects & plans, when I read it, then I see the website project with a working GitHub link, a list of skills and her future plans.
@@ -117,7 +118,7 @@ In scope: a static five-page website (Home, Education, Life, Projects & plans, C
 
 **US-09 (iteration 2). Personal, readable portfolio.** As a visitor, I want a calm editorial design with a dark mode and richer project and life sections, so that the site feels personal and is easy to read at any time of day. (FR-14 – FR-17)
 - AC-17. Given any page, when I press the theme button, then the colours switch to dark, the button state changes, and the next page opens in the same theme.
-- AC-18. Given the gallery, when I choose "Nature", then only nature photos are visible, and the lightbox arrows move only between them.
+- AC-18. *(retired with FR-15)*
 - AC-19. Given the book shelf, when I click a book or press Enter on it, then a dialog with author and genre opens; Esc closes it.
 - AC-20. Given Projects, when I open a case study, then I see the solution and my contribution, and the code link opens GitHub.
 
@@ -160,6 +161,8 @@ Changes after each teacher supervision checkpoint (fill in with the real feedbac
 | #05 Launch review | | | |
 
 Changes in iteration 2 (from my design brief, 2026-12-05): the first version was correct but looked generic (many identical white cards, pink shadows, gradients and emoji). I wrote a brief: one editorial visual system (cream / plum / rose / blush / sage), real photos and screenshots instead of icon cards, a new motto, case studies for projects (adding my team project Student Marketplace), a roadmap for plans, dark mode and gallery filters. Existing code, pages, three languages and tests were kept (no restart from zero).
+
+Iteration 2c (2026-12-05, my second review): Life page header with a line drawing and "Collect moments, not things"; music card with three favourite songs; Education "My next chapter" rewritten in my words (data analytics in business); "Master's degree" without "abroad"; the personal photo gallery replaced by "Life in details" illustrations (personal photos there felt strange); Senate block made visual with my event photos and two highlights (Digital Week, freshers' initiation). Gallery filters and lightbox code removed (no longer used).
 
 Changes after reviewing version 2 on the live site (2026-12-05): removed the "Closer to nature" sticker and the small round photo from the hero; new photo for the Education block; Contact block without a photo; removed the course start date; drama/anime titles kept in their original Russian form in the Kazakh version; removed the "Becoming a better version of myself" tile; removed the word "Explorer" from the tagline.
 
