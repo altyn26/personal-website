@@ -178,7 +178,6 @@ window.SITE_I18N.en = {
   "senate.k2": "Creativity",
   "senate.k3": "Communication",
   "senate.k4": "Event organisation",
-  "photo.kbtu": "Altyngul smiling on a bench in front of the university building",
   "photo.hero": "Altyngul sitting on a bench in front of a university building, smiling",
   "photo.reading": "Altyngul with braided hair sitting next to a library bookshelf",
   "photo.mountains": "Altyngul standing in the mountains on an autumn day",

@@ -6,7 +6,7 @@ import json, re, html, hashlib, base64, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '7'  # asset version for cache busting (D-13); bump on every release
+V = '8'  # asset version for cache busting (D-13); bump on every release
 src = (ROOT / 'assets/js/i18n/en.js').read_text()
 EN = json.loads(src[src.index('= {') + 2: src.rindex('}') + 1])
 
@@ -179,15 +179,15 @@ def motto():
     </section>'''
 
 # ================= HOME =================
-features = [('education.html', 'edu', 'kbtu', 'wide'), ('projects.html', 'work', 'proj-marketplace', 'narrow contain'),
-            ('life.html', 'life', 'mountains', 'narrow'), ('contact.html', 'contact', None, 'wide noimg')]
+features = [('education.html', 'edu', None, 'wide noimg', 'cap'), ('projects.html', 'work', 'proj-marketplace', 'narrow contain', ''),
+            ('life.html', 'life', 'mountains', 'narrow', ''), ('contact.html', 'contact', None, 'wide noimg', 'mail')]
 feat_html = '\n'.join(f'''          <a class="card feature lift reveal {cls}" href="{h}">
-            {f'<div class="feature-img">{I(img, key=("proj.mk.img" if img.startswith("proj") else None))}</div>' if img else f'<div class="feature-img feature-mail" aria-hidden="true">{ic("mail", "icon icon-xl")}</div>'}
+            {f'<div class="feature-img">{I(img, key=("proj.mk.img" if img.startswith("proj") else None))}</div>' if img else f'<div class="feature-img feature-mail" aria-hidden="true">{ic(icon, "icon icon-xl")}</div>'}
             <div class="feature-body">
               <div><small data-i18n="home.f.{k}.s">{t(f"home.f.{k}.s")}</small>{T(f"home.f.{k}.t", "h3")}</div>
               <span class="arrow-circle" aria-hidden="true">{ic("arrow")}</span>
             </div>
-          </a>''' for h, k, img, cls in features)
+          </a>''' for h, k, img, cls, icon in features)
 
 home = f'''    <section class="hero">
       <div class="container hero-grid">

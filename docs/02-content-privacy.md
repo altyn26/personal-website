@@ -26,7 +26,6 @@ All text lives in `assets/js/i18n/kk.js`, `ru.js` and `en.js`.
 | File | What it shows | Source / author | Owner | Licence / permission | Other people visible |
 |---|---|---|---|---|---|
 | `assets/img/hero.webp` | Me on a bench near the KBTU main building | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | No |
-| `assets/img/kbtu.webp` | Me smiling on a bench near the university building (added in v2.1) | My personal photo | Altyngul Baisultanova | Mine, all rights reserved | One distant, unidentifiable person in the background |
 | `assets/img/senate-digital.webp` | Me and a friend in the Digital Week photo frame (mirror selfie) | My personal photo | Altyngul Baisultanova | Mine; **my friend agreed** to the photo being published (confirmed 2026-12-05) | My friend (with permission); people in the far background, not identifiable |
 | `assets/img/senate-arena.webp` | Me at the freshers' initiation, arena | My personal photo | Altyngul Baisultanova | Mine | Large crowd far away, not identifiable |
 | `assets/img/senate-flag.webp` | SITE flag in the arena | My personal photo | Altyngul Baisultanova | Mine (the SITE emblem belongs to KBTU; shown as part of a real event photo) | Distant figures |
