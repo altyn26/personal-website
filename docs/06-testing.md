@@ -80,7 +80,7 @@ Automated suite after iteration 2c: **33 / 33** (gallery tests retired; Life pag
 | D-04 | My review of my notes | Wrong author for "Большая четвёрка" in my own notes | Agatha Christie | `3d1aa1d` |
 | D-14 | Lighthouse (v2) | Life page skipped a heading level (h1 → h3 in the bento tiles) | Tile titles are now h2 | `92c4e2d` |
 | D-15 | Screenshot review (v2) | Kazakh greeting broke before the dash on phones ("Сәлем, мен / — Алтынгүл") | Non-breaking space before the dash | `92c4e2d` |
-| D-16 | TC-33 (automated) | `ui.js` ran before `media.js`, so the image settings were not read: deferred scripts run when `readyState` is already "interactive" | Page scripts like `media.js` now load before `ui.js` | 2d commit |
+| D-16 | TC-33 (automated) | `ui.js` ran before `media.js`, so the image settings were not read: deferred scripts run when `readyState` is already "interactive" | Page scripts like `media.js` now load before `ui.js` | `74a2152` |
 | D-13 | TC-20 on the host | InfinityFree served HTML with a 30-day cache, so visitors (and I) kept seeing an old version after an update; CSS/JS were also cached for 7 days | `.htaccess`: HTML `no-cache`; asset URLs versioned with `?v=2` (cache busting) | `488fcbd` |
 | D-05 – D-12 | Agentic review | CR-01 … CR-09 (see `docs/08-code-review.md`) | See review | `822bd40` |
 
